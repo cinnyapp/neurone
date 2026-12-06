@@ -21,6 +21,20 @@ and UI-oriented abstractions should live in higher-level libraries where
 possible. The goal is to keep the core small and composable, so applications 
 can choose how much functionality they need without inheriting a large framework.
 
+## Used By
+
+<p align="left">
+  <a id="cinny-link" href="https://cinny.in">
+    <img src="https://avatars.githubusercontent.com/u/90386163" alt="Cinny Logo" width="40" height="40" style="margin: 10px; max-width: 100%;" />
+  </a>
+</p>
+
+<p align="left">
+  <a href="https://github.com/cinnyapp/neurone/issues">
+    <img src="https://img.shields.io/badge/%2B%20Add%20your%20project-181717?style=for-the-badge&logo=github" alt="Add your project" />
+  </a>
+</p>
+
 ## Local development
 
 Execute the following commands to build the package:
