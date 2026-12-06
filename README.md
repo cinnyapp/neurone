@@ -29,6 +29,12 @@ can choose how much functionality they need without inheriting a large framework
   </a>
 </p>
 
+<p align="left">
+  <a href="https://github.com/cinnyapp/neurone/issues">
+    <img src="https://img.shields.io/badge/%2B%20Add%20your%20project-181717?style=for-the-badge&logo=github" alt="Add your project" />
+  </a>
+</p>
+
 ## Local development
 
 Execute the following commands to build the package:
