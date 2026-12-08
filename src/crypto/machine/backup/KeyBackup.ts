@@ -72,11 +72,16 @@ export class KeyBackup {
         continue;
       }
 
-      const decrypted = decryptionKey.decryptV1(ephemeral, mac, ciphertext);
+      try {
+        const decrypted = decryptionKey.decryptV1(ephemeral, mac, ciphertext);
 
-      const decryptedData = JSON.parse(decrypted);
-      decryptedData.session_id = sessionId;
-      keys.set(sessionId, decryptedData);
+        const decryptedData = JSON.parse(decrypted);
+        decryptedData.session_id = sessionId;
+        keys.set(sessionId, decryptedData);
+      } catch (e) {
+        // ignore and continue if any ciphertext failed to decrypt.
+        console.error(e);
+      }
     }
 
     return keys;
