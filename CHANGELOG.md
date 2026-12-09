@@ -1,3 +1,11 @@
+## [0.0.11](https://github.com/cinnyapp/neurone/compare/v0.0.10...v0.0.11) (2026-12-09)
+
+
+### Bug Fixes
+
+* import backup fails because of single key mac mismatch ([#18](https://github.com/cinnyapp/neurone/issues/18)) ([c5281ca](https://github.com/cinnyapp/neurone/commit/c5281ca004e60e642d8cbef4c00fd1f8bff8caf1))
+* trailing slashes in baseurl break request ([#19](https://github.com/cinnyapp/neurone/issues/19)) ([65b28ec](https://github.com/cinnyapp/neurone/commit/65b28ecaf3ba1e92320e773d85fa6a0965786411))
+
 ## [0.0.10](https://github.com/cinnyapp/neurone/compare/v0.0.9...v0.0.10) (2026-11-04)
 
 
