@@ -33,7 +33,11 @@ export const makeRequest = (
 
     const headers = new Headers(requestInit.headers);
 
-    const response = await fetchFunc(`${baseUrl}${path}`, {
+    const normalizedBaseUrl = baseUrl.endsWith("/")
+      ? baseUrl.replace(/\/+$/, "")
+      : baseUrl;
+
+    const response = await fetchFunc(`${normalizedBaseUrl}${path}`, {
       ...requestInit,
       method,
       headers,
