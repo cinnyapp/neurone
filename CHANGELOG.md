@@ -1,3 +1,10 @@
+## [0.0.12](https://github.com/cinnyapp/neurone/compare/v0.0.11...v0.0.12) (2026-12-17)
+
+
+### Bug Fixes
+
+* upgrade `matrix-sdk-crypto-wasm` dependency [security] to v19 ([ab691b3](https://github.com/cinnyapp/neurone/commit/ab691b335e3a5cbfa943a5a08336574037dd403d))
+
 ## [0.0.11](https://github.com/cinnyapp/neurone/compare/v0.0.10...v0.0.11) (2026-12-09)
 
 
