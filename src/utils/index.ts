@@ -18,6 +18,7 @@ limitations under the License.
 */
 
 export * as observable from "./observable";
+export * as disposable from "./disposable";
 export * as sync from "./sync";
 export * from "./MatrixRequestRetrier";
 export * from "./MatrixUIAHandler";
