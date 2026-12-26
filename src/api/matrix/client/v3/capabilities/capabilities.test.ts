@@ -18,6 +18,7 @@ limitations under the License.
 */
 
 import { getCapabilities } from "./capabilities";
+import { GetCapabilitiesOK } from "./capabilities.type";
 
 test("get server capabilities request", () => {
   expect(getCapabilities({})).toEqual({
@@ -26,4 +27,15 @@ test("get server capabilities request", () => {
     rateLimited: true,
     requireAuthentication: true,
   });
+});
+
+test("profile field restrictions coexist with other capabilities", () => {
+  const { capabilities }: GetCapabilitiesOK = {
+    capabilities: {
+      "m.profile_fields": { enabled: true, allowed: ["displayname", "m.tz"] },
+      "org.example.feature": { enabled: false },
+    },
+  };
+
+  expect(capabilities["m.profile_fields"]?.allowed).toContain("m.tz");
 });

@@ -22,7 +22,15 @@ import { MatrixEndpoint } from "../../../../MatrixEndpoint";
 /**
  * getCapabilities types
  */
+export type ProfileFieldsCapability = {
+  enabled: boolean;
+  allowed?: string[];
+  disallowed?: string[];
+};
+
 export type GetCapabilitiesOK = {
-  capabilities: Record<string, object>;
+  capabilities: Record<string, object> & {
+    "m.profile_fields"?: ProfileFieldsCapability;
+  };
 };
 export type GetCapabilitiesEndpoint = MatrixEndpoint<object>;

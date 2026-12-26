@@ -20,7 +20,7 @@ limitations under the License.
 import { GetCapabilitiesEndpoint } from "./capabilities.type";
 
 /**
- * https://spec.matrix.org/v1.9/client-server-api/#get_matrixclientv3capabilities
+ * https://spec.matrix.org/v1.16/client-server-api/#get_matrixclientv3capabilities
  */
 export const getCapabilities: GetCapabilitiesEndpoint = () => {
   const path = "/_matrix/client/v3/capabilities";

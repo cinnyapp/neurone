@@ -18,6 +18,7 @@ limitations under the License.
 */
 
 import { getProfile } from "./profile";
+import { GetProfileOK } from "./profile.type";
 
 test("get user profile request", () => {
   const userId = "@user:server.name";
@@ -26,4 +27,15 @@ test("get user profile request", () => {
     method: "GET",
     path: `/_matrix/client/v3/profile/${encodeURIComponent(userId)}`,
   });
+});
+
+test("user profile includes a time zone and custom fields", () => {
+  const profile: GetProfileOK = {
+    "m.tz": "India/Kolkata",
+    "org.example.bio": "Hello",
+  };
+
+  const timeZone: string | undefined = profile["m.tz"];
+  expect(timeZone).toBe("India/Kolkata");
+  expect(profile["org.example.bio"]).toBe("Hello");
 });
