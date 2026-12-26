@@ -27,6 +27,10 @@ export type AccountModerationCapability = {
   suspend?: boolean;
 };
 
+export type BooleanCapability = {
+  enabled: boolean;
+};
+
 export type ProfileFieldsCapability = {
   enabled: boolean;
   allowed?: string[];
@@ -36,6 +40,7 @@ export type ProfileFieldsCapability = {
 export type GetCapabilitiesOK = {
   capabilities: Record<string, object> & {
     "m.account_moderation"?: AccountModerationCapability;
+    "m.forget_forced_upon_leave"?: BooleanCapability;
     "m.profile_fields"?: ProfileFieldsCapability;
   };
 };

@@ -19,6 +19,12 @@ limitations under the License.
 
 import { MatrixEndpoint } from "../../../../MatrixEndpoint";
 import { StateEvent } from "../../../../types";
+import { PolicyServerPublicKeys } from "../../../../wellKnown/matrix";
+
+export type RoomPolicyContent = {
+  public_keys: PolicyServerPublicKeys;
+  via: string;
+};
 
 /**
  * getState types

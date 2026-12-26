@@ -50,3 +50,11 @@ test("account moderation permissions can be advertised independently", () => {
   expect(capabilities["m.account_moderation"]?.lock).toBe(true);
   expect(capabilities["m.account_moderation"]?.suspend).toBeUndefined();
 });
+
+test("server can advertise automatic room forgetting on leave", () => {
+  const { capabilities }: GetCapabilitiesOK = {
+    capabilities: { "m.forget_forced_upon_leave": { enabled: true } },
+  };
+
+  expect(capabilities["m.forget_forced_upon_leave"]?.enabled).toBe(true);
+});

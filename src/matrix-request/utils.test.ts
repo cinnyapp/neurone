@@ -52,6 +52,30 @@ test("test parse matrix error response", async () => {
   expect(result).toBe(undefined);
 });
 
+test("parse a blocked invite error", async () => {
+  const response = Response.json(
+    { errcode: "M_INVITE_BLOCKED" },
+    { status: 403 },
+  );
+  const [err] = await parseMatrixResp(response);
+
+  expect(err?.status).toBe(403);
+  expect(err?.data.errcode).toBe("M_INVITE_BLOCKED");
+});
+
+test("parse account limit details", async () => {
+  const data = {
+    errcode: "M_USER_LIMIT_EXCEEDED",
+    info_uri: "https://example.org/limits",
+    can_upgrade: true,
+  };
+  const [err] = await parseMatrixResp(Response.json(data, { status: 403 }));
+
+  expect(err?.data.errcode).toBe("M_USER_LIMIT_EXCEEDED");
+  expect(err?.data.info_uri).toBe(data.info_uri);
+  expect(err?.data.can_upgrade).toBe(true);
+});
+
 test("test parse matrix bad json response", async () => {
   const res1 = new Response(`{"data": "some",}`, {
     status: 200,

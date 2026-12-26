@@ -18,6 +18,7 @@ limitations under the License.
 */
 
 import { putSend } from "./send";
+import { ImageInfo } from "./send.type";
 
 test("put send message request", () => {
   const roomId = "!roomId:server.name";
@@ -34,4 +35,32 @@ test("put send message request", () => {
     requireAuthentication: true,
     body: JSON.stringify(body),
   });
+});
+
+test("send a redaction with the target event in the content", () => {
+  const roomId = "!roomId:server.name";
+  const pathParams = { roomId, eventType: "m.room.redaction", txnId: "txn" };
+  const body = { redacts: "$eventId", reason: "spam" };
+
+  expect(putSend({ pathParams, body })).toEqual({
+    method: "PUT",
+    path: `/_matrix/client/v3/rooms/${encodeURIComponent(roomId)}/send/m.room.redaction/txn`,
+    requireAuthentication: true,
+    body: JSON.stringify(body),
+  });
+});
+
+test("preserve animation metadata on images and stickers", () => {
+  const roomId = "!roomId:server.name";
+  const image: ImageInfo = { is_animated: false };
+  const sticker: ImageInfo = { is_animated: true };
+  const media = { body: "wave", url: "mxc://server.name/wave" };
+
+  for (const [eventType, body] of [
+    ["m.room.message", { ...media, msgtype: "m.image", info: image }],
+    ["m.sticker", { ...media, info: sticker }],
+  ] as const) {
+    const pathParams = { roomId, eventType, txnId: "txn" };
+    expect(putSend({ pathParams, body }).body).toBe(JSON.stringify(body));
+  }
 });

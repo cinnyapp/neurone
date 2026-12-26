@@ -18,6 +18,10 @@ limitations under the License.
 */
 
 import { getAccountData, putAccountData } from "./accountData";
+import {
+  InvitePermissionConfigContent,
+  RecentEmojiContent,
+} from "./accountData.type";
 
 test("get account data request", () => {
   const userId = "@test:server.name";
@@ -55,6 +59,38 @@ test("put account data request", () => {
   ).toEqual({
     method: "PUT",
     path: `/_matrix/client/v3/user/${encodeURIComponent(userId)}/account_data/${encodeURIComponent(type)}`,
+    requireAuthentication: true,
+    body: JSON.stringify(body),
+  });
+});
+
+test("block invites and restore normal invites with empty account data", () => {
+  const userId = "@test:server.name";
+  const pathParams = { userId, type: "m.invite_permission_config" };
+  const body: InvitePermissionConfigContent = { default_action: "block" };
+
+  expect(putAccountData({ pathParams, body })).toEqual({
+    method: "PUT",
+    path: `/_matrix/client/v3/user/${encodeURIComponent(userId)}/account_data/m.invite_permission_config`,
+    requireAuthentication: true,
+    body: JSON.stringify(body),
+  });
+  expect(putAccountData({ pathParams, body: {} }).body).toBe("{}");
+});
+
+test("recent emoji account data preserves order and usage counts", () => {
+  const userId = "@test:server.name";
+  const pathParams = { userId, type: "m.recent_emoji" };
+  const body: RecentEmojiContent = {
+    recent_emoji: [
+      { emoji: "👍", total: 1 },
+      { emoji: "🚀", total: 5 },
+    ],
+  };
+
+  expect(putAccountData({ pathParams, body })).toEqual({
+    method: "PUT",
+    path: `/_matrix/client/v3/user/${encodeURIComponent(userId)}/account_data/m.recent_emoji`,
     requireAuthentication: true,
     body: JSON.stringify(body),
   });

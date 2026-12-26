@@ -18,7 +18,8 @@ limitations under the License.
 */
 
 import { getState, getStateEvent, putStateEvent } from "./state";
-import { GetStateEventOK } from "./state.type";
+import { GetPolicyServerOK } from "../../../../wellKnown/matrix";
+import { GetStateEventOK, RoomPolicyContent } from "./state.type";
 
 test("get room state request", () => {
   const roomId = "!roomId:server.name";
@@ -93,6 +94,26 @@ test("put room state event request", () => {
   ).toEqual({
     method: "PUT",
     path: `/_matrix/client/v3/rooms/${encodeURIComponent(roomId)}/state/${encodeURIComponent(eventType)}/${encodeURIComponent(stateKey)}`,
+    requireAuthentication: true,
+    body: JSON.stringify(body),
+  });
+});
+
+test("set a room policy server with the discovered public keys", () => {
+  const roomId = "!roomId:server.name";
+  const server: GetPolicyServerOK = {
+    public_keys: { ed25519: "key", "org.example.algorithm": "other" },
+  };
+  const body: RoomPolicyContent = { via: "policy.example.org", ...server };
+
+  expect(
+    putStateEvent({
+      pathParams: { roomId, eventType: "m.room.policy", stateKey: "" },
+      body,
+    }),
+  ).toEqual({
+    method: "PUT",
+    path: `/_matrix/client/v3/rooms/${encodeURIComponent(roomId)}/state/m.room.policy/`,
     requireAuthentication: true,
     body: JSON.stringify(body),
   });
