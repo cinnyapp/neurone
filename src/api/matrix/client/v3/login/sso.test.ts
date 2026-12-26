@@ -48,3 +48,25 @@ test("get sso redirect idp id request", () => {
     path: `/_matrix/client/v3/login/sso/redirect/${encodeURIComponent(idpId)}?redirectUrl=http%3A%2F%2Fserver.name%2Fpath`,
   });
 });
+
+test.each(["login", "register"] as const)(
+  "get sso redirects with action=%s",
+  (action) => {
+    const redirectUrl = "https://client.example/cb";
+    const query = `redirectUrl=https%3A%2F%2Fclient.example%2Fcb&action=${action}`;
+
+    expect(getSSORedirect({ searchParams: { redirectUrl, action } })).toEqual({
+      method: "GET",
+      path: `/_matrix/client/v3/login/sso/redirect?${query}`,
+    });
+    expect(
+      getSSORedirectIdpId({
+        pathParams: { idpId: "org/idp" },
+        searchParams: { redirectUrl, action },
+      }),
+    ).toEqual({
+      method: "GET",
+      path: `/_matrix/client/v3/login/sso/redirect/org%2Fidp?${query}`,
+    });
+  },
+);

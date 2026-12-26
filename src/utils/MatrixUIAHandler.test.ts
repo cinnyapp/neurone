@@ -1,3 +1,4 @@
+import { postDeviceSigningUpload } from "../api/matrix/client/v3/keys";
 import { MatrixUIAData, MatrixUIAHandler } from "./MatrixUIAHandler";
 
 const challenge = {
@@ -62,6 +63,40 @@ describe("MatrixUIAHandler", () => {
     handler.retry(dummy);
     await expect(result).resolves.toBe(success);
     expect(request.mock.calls).toEqual([[undefined], [terms], [dummy]]);
+  });
+
+  it("retries a device signing upload with only the OAuth session in auth", async () => {
+    const handler = new MatrixUIAHandler();
+    const url = "https://account.example.org/reset";
+    const oauth = {
+      session: "oauth-session",
+      flows: [{ stages: ["m.oauth"] }],
+      params: { "m.oauth": { url } },
+    };
+    const master_key = {
+      keys: { "ed25519:key": "key" },
+      usage: ["master"],
+      user_id: "@user:example.org",
+    };
+    const success = Response.json({});
+    const request = jest
+      .fn()
+      .mockResolvedValueOnce(Response.json(oauth, { status: 401 }))
+      .mockResolvedValueOnce(success);
+
+    const pending = nextChallenge(handler);
+    const result = handler.execute((auth) =>
+      request(postDeviceSigningUpload({ body: { master_key, auth } })),
+    );
+    const { params, session } = await pending;
+    expect(params?.["m.oauth"]?.url).toBe(url);
+    expect(request).toHaveBeenCalledTimes(1);
+
+    handler.retry({ session });
+    await expect(result).resolves.toBe(success);
+    expect(request.mock.calls[1][0].body).toBe(
+      JSON.stringify({ master_key, auth: { session: oauth.session } }),
+    );
   });
 
   it("returns the original challenge without retrying when cleared", async () => {

@@ -20,7 +20,7 @@ limitations under the License.
 import { GetLoginEndpoint, PostLoginEndpoint } from "./login.type";
 
 /**
- * https://spec.matrix.org/v1.9/client-server-api/#get_matrixclientv3login
+ * https://spec.matrix.org/v1.18/client-server-api/#get_matrixclientv3login
  */
 export const getLogin: GetLoginEndpoint = () => {
   const path = "/_matrix/client/v3/login";
@@ -33,7 +33,7 @@ export const getLogin: GetLoginEndpoint = () => {
 };
 
 /**
- * https://spec.matrix.org/v1.9/client-server-api/#post_matrixclientv3login
+ * https://spec.matrix.org/v1.17/client-server-api/#post_matrixclientv3login
  */
 export const postLogin: PostLoginEndpoint = ({ body }) => {
   const path = "/_matrix/client/v3/login";
@@ -42,6 +42,9 @@ export const postLogin: PostLoginEndpoint = ({ body }) => {
     method: "POST",
     path,
     rateLimited: true,
+    ...(body.type === "m.login.application_service" && {
+      requireAuthentication: true,
+    }),
     body: JSON.stringify(body),
   };
 };

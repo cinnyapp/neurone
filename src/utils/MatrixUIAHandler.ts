@@ -30,7 +30,10 @@ export interface MatrixUIAData {
   }>;
 
   completed?: string[];
-  params?: Record<string, unknown>;
+  params?: {
+    "m.oauth"?: { url: string };
+    [stage: string]: unknown;
+  };
 }
 
 /**

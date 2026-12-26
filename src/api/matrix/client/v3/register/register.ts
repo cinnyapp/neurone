@@ -21,7 +21,7 @@ import { withSearchParams } from "../../../../utils";
 import { PostRegisterEndpoint } from "./register.type";
 
 /**
- * https://spec.matrix.org/v1.9/client-server-api/#post_matrixclientv3register
+ * https://spec.matrix.org/v1.17/client-server-api/#post_matrixclientv3register
  */
 export const postRegister: PostRegisterEndpoint = ({ searchParams, body }) => {
   const path = withSearchParams("/_matrix/client/v3/register", searchParams);
@@ -30,6 +30,9 @@ export const postRegister: PostRegisterEndpoint = ({ searchParams, body }) => {
     method: "POST",
     path,
     rateLimited: true,
+    ...(body?.type === "m.login.application_service" && {
+      requireAuthentication: true,
+    }),
     body: JSON.stringify(body ?? {}),
   };
 };
