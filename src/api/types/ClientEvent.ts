@@ -29,7 +29,9 @@ export type UnsignedData<
   membership?: string;
   prev_content?: PrevContent;
   redacted_because?: RedirectedBecause;
+  replaces_state?: string;
   transaction_id?: string;
+  [key: string]: unknown;
 };
 
 export type MessageEvent<
@@ -47,27 +49,25 @@ export type MessageEvent<
 
 export type StateEvent<
   EventContent extends object = object,
-  UnsignedData extends object = object,
-> = { state_key: string } & MessageEvent<EventContent, UnsignedData>;
+  Unsigned extends object = UnsignedData,
+> = { state_key: string } & MessageEvent<EventContent, Unsigned>;
 
 export type ClientEvent<
   EventContent extends object = object,
-  UnsignedData extends object = object,
-> =
-  | StateEvent<EventContent, UnsignedData>
-  | MessageEvent<EventContent, UnsignedData>;
+  Unsigned extends object = UnsignedData,
+> = StateEvent<EventContent, Unsigned> | MessageEvent<EventContent, Unsigned>;
 
 export type ClientEventWithoutRoomId<
   EventContent extends object = object,
-  UnsignedData extends object = object,
+  Unsigned extends object = UnsignedData,
 > =
-  | Omit<StateEvent<EventContent, UnsignedData>, "room_id">
-  | Omit<MessageEvent<EventContent, UnsignedData>, "room_id">;
+  | Omit<StateEvent<EventContent, Unsigned>, "room_id">
+  | Omit<MessageEvent<EventContent, Unsigned>, "room_id">;
 
 export type StateEventWithoutRoomId<
   EventContent extends object = object,
-  UnsignedData extends object = object,
-> = Omit<StateEvent<EventContent, UnsignedData>, "room_id">;
+  Unsigned extends object = UnsignedData,
+> = Omit<StateEvent<EventContent, Unsigned>, "room_id">;
 
 export type MessageEventWithoutRoomId<
   EventContent extends object = object,

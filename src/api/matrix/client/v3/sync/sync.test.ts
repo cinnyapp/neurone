@@ -77,6 +77,7 @@ test("sync state after the timeline for joined and left rooms", () => {
     sender: "@user:server.name",
     state_key: "",
     type: "m.room.name",
+    unsigned: { replaces_state: "$previous" },
   };
   const sync: GetSyncOK = {
     next_batch: "next",
@@ -87,5 +88,9 @@ test("sync state after the timeline for joined and left rooms", () => {
   };
 
   expect(sync.rooms?.join?.[roomId].state_after?.events).toEqual([event]);
+  expect(
+    sync.rooms?.join?.[roomId].state_after?.events?.[0].unsigned
+      ?.replaces_state,
+  ).toBe("$previous");
   expect(sync.rooms?.leave?.[leftRoomId].state_after?.events).toEqual([]);
 });

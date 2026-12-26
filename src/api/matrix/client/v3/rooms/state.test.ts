@@ -76,10 +76,12 @@ test("room state event response includes metadata for event format", () => {
     sender: "@user:server.name",
     state_key: "",
     type: "m.room.name",
+    unsigned: { replaces_state: "$previous" },
   };
 
   expect(event.content.name).toBe(content.name);
   expect(event.state_key).toBe("");
+  expect(event.unsigned?.replaces_state).toBe("$previous");
 });
 
 test("put room state event request", () => {

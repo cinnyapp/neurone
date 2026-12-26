@@ -18,7 +18,7 @@ limitations under the License.
 */
 
 import { MatrixEndpoint } from "../../../../MatrixEndpoint";
-import { ClientEvent } from "../../../../types";
+import { ClientEvent, UnsignedData } from "../../../../types";
 
 /**
  * getEvent type
@@ -30,8 +30,8 @@ export type GetEventPathParams = {
 
 export type GetEventOK<
   EventContent extends object = object,
-  PrevEventContent extends object = object,
-> = ClientEvent<EventContent, PrevEventContent>;
+  Unsigned extends object = UnsignedData,
+> = ClientEvent<EventContent, Unsigned>;
 
 export type GetEventEndpoint = MatrixEndpoint<{
   pathParams: GetEventPathParams;
