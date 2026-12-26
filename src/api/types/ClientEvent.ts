@@ -17,11 +17,15 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
+import { StrippedStateEvent } from "./StrippedStateEvent";
+
 export type UnsignedData<
   PrevContent extends object = object,
   RedirectedBecause extends MessageEvent = MessageEvent,
 > = {
   age?: number;
+  invite_room_state?: StrippedStateEvent[];
+  knock_room_state?: StrippedStateEvent[];
   membership?: string;
   prev_content?: PrevContent;
   redacted_because?: RedirectedBecause;

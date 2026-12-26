@@ -25,6 +25,15 @@ test("get room knock state events from sync response", () => {
   const events: StrippedStateEvent[] = [
     {
       content: {
+        room_version: "12",
+        additional_creators: ["@creator:server.name"],
+      },
+      sender: "@sender:server.name",
+      state_key: "",
+      type: "m.room.create",
+    },
+    {
+      content: {
         name: "some",
       },
       sender: "@sender:server.name",

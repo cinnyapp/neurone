@@ -36,3 +36,27 @@ test("create room request", () => {
     body: JSON.stringify(body),
   });
 });
+
+test("create a version 12 room with additional creators", () => {
+  const body: PostCreateRoomBody = {
+    room_version: "12",
+    preset: "trusted_private_chat",
+    invite: ["@invitee:server.name"],
+    creation_content: {
+      additional_creators: ["@creator:server.name"],
+      "m.federate": false,
+      "org.example.custom": true,
+    },
+  };
+
+  const expectedBody = JSON.stringify(body);
+  expect(postCreateRoom({ body })).toEqual({
+    method: "POST",
+    path: "/_matrix/client/v3/createRoom",
+    requireAuthentication: true,
+    body: expectedBody,
+  });
+  const creators: string[] | undefined =
+    body.creation_content?.additional_creators;
+  expect(creators).toEqual(["@creator:server.name"]);
+});

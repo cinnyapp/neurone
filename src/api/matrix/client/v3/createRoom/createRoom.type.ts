@@ -31,11 +31,18 @@ export type CreateRoomPreset =
   | "public_chat"
   | "trusted_private_chat";
 
+export type CreationContent = {
+  additional_creators?: string[];
+  "m.federate"?: boolean;
+  type?: string;
+  [key: string]: unknown;
+};
+
 /***
  * postCreateRoom types
  */
 export type PostCreateRoomBody = {
-  creation_content?: object;
+  creation_content?: CreationContent;
   initial_state?: CreateRoomStateEvent[];
   invite?: string[];
   invite_3pid?: ThirdPartyIdInvite[];
