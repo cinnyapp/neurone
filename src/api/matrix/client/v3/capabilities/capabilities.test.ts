@@ -39,3 +39,14 @@ test("profile field restrictions coexist with other capabilities", () => {
 
   expect(capabilities["m.profile_fields"]?.allowed).toContain("m.tz");
 });
+
+test("account moderation permissions can be advertised independently", () => {
+  const { capabilities }: GetCapabilitiesOK = {
+    capabilities: {
+      "m.account_moderation": { lock: true },
+    },
+  };
+
+  expect(capabilities["m.account_moderation"]?.lock).toBe(true);
+  expect(capabilities["m.account_moderation"]?.suspend).toBeUndefined();
+});

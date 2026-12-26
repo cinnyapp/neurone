@@ -22,6 +22,11 @@ import { MatrixEndpoint } from "../../../../MatrixEndpoint";
 /**
  * getCapabilities types
  */
+export type AccountModerationCapability = {
+  lock?: boolean;
+  suspend?: boolean;
+};
+
 export type ProfileFieldsCapability = {
   enabled: boolean;
   allowed?: string[];
@@ -30,6 +35,7 @@ export type ProfileFieldsCapability = {
 
 export type GetCapabilitiesOK = {
   capabilities: Record<string, object> & {
+    "m.account_moderation"?: AccountModerationCapability;
     "m.profile_fields"?: ProfileFieldsCapability;
   };
 };
