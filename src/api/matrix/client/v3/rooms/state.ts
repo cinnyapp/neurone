@@ -17,6 +17,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
+import { withSearchParams } from "../../../../utils";
 import {
   GetStateEnpoint,
   GetStateEventEndpoint,
@@ -37,10 +38,16 @@ export const getState: GetStateEnpoint = ({ pathParams }) => {
 };
 
 /**
- * https://spec.matrix.org/v1.9/client-server-api/#get_matrixclientv3roomsroomidstateeventtypestatekey
+ * https://spec.matrix.org/v1.16/client-server-api/#get_matrixclientv3roomsroomidstateeventtypestatekey
  */
-export const getStateEvent: GetStateEventEndpoint = ({ pathParams }) => {
-  const path = `/_matrix/client/v3/rooms/${encodeURIComponent(pathParams.roomId)}/state/${encodeURIComponent(pathParams.eventType)}/${encodeURIComponent(pathParams.stateKey)}`;
+export const getStateEvent: GetStateEventEndpoint = ({
+  pathParams,
+  searchParams,
+}) => {
+  const path = withSearchParams(
+    `/_matrix/client/v3/rooms/${encodeURIComponent(pathParams.roomId)}/state/${encodeURIComponent(pathParams.eventType)}/${encodeURIComponent(pathParams.stateKey)}`,
+    searchParams,
+  );
 
   return {
     method: "GET",

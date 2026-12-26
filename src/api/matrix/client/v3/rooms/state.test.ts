@@ -18,6 +18,7 @@ limitations under the License.
 */
 
 import { getState, getStateEvent, putStateEvent } from "./state";
+import { GetStateEventOK } from "./state.type";
 
 test("get room state request", () => {
   const roomId = "!roomId:server.name";
@@ -41,6 +42,43 @@ test("get room state event request", () => {
     path: `/_matrix/client/v3/rooms/${encodeURIComponent(roomId)}/state/${encodeURIComponent(eventType)}/${encodeURIComponent(stateKey)}`,
     requireAuthentication: true,
   });
+});
+
+test.each(["content", "event"] as const)(
+  "get room state event request with format=%s",
+  (format) => {
+    const roomId = "!roomId:server.name";
+    const eventType = "m.room.name";
+    const stateKey = "";
+
+    expect(
+      getStateEvent({
+        pathParams: { roomId, eventType, stateKey },
+        searchParams: { format },
+      }),
+    ).toEqual({
+      method: "GET",
+      path: `/_matrix/client/v3/rooms/${encodeURIComponent(roomId)}/state/m.room.name/?format=${format}`,
+      requireAuthentication: true,
+    });
+  },
+);
+
+test("room state event response includes metadata for event format", () => {
+  type Content = { name: string };
+  const content: GetStateEventOK<Content> = { name: "Room" };
+  const event: GetStateEventOK<Content, "event"> = {
+    content,
+    event_id: "$eventId",
+    origin_server_ts: 123,
+    room_id: "!roomId:server.name",
+    sender: "@user:server.name",
+    state_key: "",
+    type: "m.room.name",
+  };
+
+  expect(event.content.name).toBe(content.name);
+  expect(event.state_key).toBe("");
 });
 
 test("put room state event request", () => {
