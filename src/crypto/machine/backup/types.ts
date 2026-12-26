@@ -25,6 +25,7 @@ export type MegolmSessionData = {
   session_id: string;
   session_key: string;
   algorithm?: string;
+  shared_history?: boolean;
   untrusted?: boolean;
 };
 

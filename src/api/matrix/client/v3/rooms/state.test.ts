@@ -19,7 +19,11 @@ limitations under the License.
 
 import { getState, getStateEvent, putStateEvent } from "./state";
 import { GetPolicyServerOK } from "../../../../wellKnown/matrix";
-import { GetStateEventOK, RoomPolicyContent } from "./state.type";
+import {
+  GetStateEventOK,
+  RoomImagePackContent,
+  RoomPolicyContent,
+} from "./state.type";
 
 test("get room state request", () => {
   const roomId = "!roomId:server.name";
@@ -120,3 +124,38 @@ test("set a room policy server with the discovered public keys", () => {
     body: JSON.stringify(body),
   });
 });
+
+test.each(["", "cats/party"])(
+  "put a room image pack with state key '%s'",
+  (stateKey) => {
+    const roomId = "!roomId:server.name";
+    const body: RoomImagePackContent = {
+      images: {
+        cat: { url: "mxc://server.name/cat" },
+        wave: {
+          body: "A waving cat",
+          info: { is_animated: true, mimetype: "image/gif" },
+          url: "mxc://server.name/wave",
+        },
+      },
+      pack: {
+        attribution: "Artist",
+        avatar_url: "mxc://server.name/avatar",
+        display_name: "Cats",
+        usage: ["emoticon", "sticker"],
+      },
+    };
+
+    expect(
+      putStateEvent({
+        pathParams: { roomId, eventType: "m.room.image_pack", stateKey },
+        body,
+      }),
+    ).toEqual({
+      method: "PUT",
+      path: `/_matrix/client/v3/rooms/${encodeURIComponent(roomId)}/state/m.room.image_pack/${encodeURIComponent(stateKey)}`,
+      requireAuthentication: true,
+      body: JSON.stringify(body),
+    });
+  },
+);

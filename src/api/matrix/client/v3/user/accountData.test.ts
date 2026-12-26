@@ -19,7 +19,9 @@ limitations under the License.
 
 import { getAccountData, putAccountData } from "./accountData";
 import {
+  ImagePackRoomsContent,
   InvitePermissionConfigContent,
+  KeyBackupContent,
   RecentEmojiContent,
 } from "./accountData.type";
 
@@ -91,6 +93,37 @@ test("recent emoji account data preserves order and usage counts", () => {
   expect(putAccountData({ pathParams, body })).toEqual({
     method: "PUT",
     path: `/_matrix/client/v3/user/${encodeURIComponent(userId)}/account_data/m.recent_emoji`,
+    requireAuthentication: true,
+    body: JSON.stringify(body),
+  });
+});
+
+test("global image packs preserve room IDs and empty or named state keys", () => {
+  const userId = "@test:server.name";
+  const pathParams = { userId, type: "m.image_pack.rooms" };
+  const body: ImagePackRoomsContent = {
+    rooms: {
+      "!one:server.name": { "": {}, "cats/party": {} },
+      "!two:server.name": { "": {} },
+    },
+  };
+
+  expect(putAccountData({ pathParams, body })).toEqual({
+    method: "PUT",
+    path: `/_matrix/client/v3/user/${encodeURIComponent(userId)}/account_data/m.image_pack.rooms`,
+    requireAuthentication: true,
+    body: JSON.stringify(body),
+  });
+});
+
+test.each([false, true])("set the key backup preference to %s", (enabled) => {
+  const userId = "@test:server.name";
+  const pathParams = { userId, type: "m.key_backup" };
+  const body: KeyBackupContent = { enabled };
+
+  expect(putAccountData({ pathParams, body })).toEqual({
+    method: "PUT",
+    path: `/_matrix/client/v3/user/${encodeURIComponent(userId)}/account_data/m.key_backup`,
     requireAuthentication: true,
     body: JSON.stringify(body),
   });

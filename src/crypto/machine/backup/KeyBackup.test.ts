@@ -1,6 +1,7 @@
 import type { OlmMachine } from "@matrix-org/matrix-sdk-crypto-wasm";
 import type { OutgoingRequests } from "../OutgoingRequests";
 import { KeyBackup } from "./KeyBackup";
+import type { MegolmSessionData } from "./types";
 
 describe("KeyBackup", () => {
   const machine = {
@@ -71,7 +72,11 @@ describe("KeyBackup", () => {
 
   it("skips incomplete sessions and imports valid keys under the correct room and session IDs", async () => {
     const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
-    const decrypted = { session_key: "test-key", room_id: roomId };
+    const decrypted: Partial<MegolmSessionData> = {
+      session_key: "test-key",
+      room_id: roomId,
+      shared_history: true,
+    };
     const decryptV1 = jest.fn().mockReturnValue(JSON.stringify(decrypted));
     machine.getBackupKeys.mockResolvedValue({ decryptionKey: { decryptV1 } });
     machine.importBackedUpRoomKeys.mockResolvedValue({

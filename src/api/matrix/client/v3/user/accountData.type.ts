@@ -30,6 +30,14 @@ export type RecentEmojiContent = {
   }[];
 };
 
+export type ImagePackRoomsContent = {
+  rooms: Record<string, Record<string, Record<string, never>>>;
+};
+
+export type KeyBackupContent = {
+  enabled: boolean;
+};
+
 /**
  * getAccountData types
  */
