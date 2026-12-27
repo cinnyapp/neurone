@@ -19,6 +19,23 @@ limitations under the License.
 
 import { withSearchParams } from "./withSearchParams";
 
+test("reject access tokens in query parameters", () => {
+  expect(() => withSearchParams("/sync", { access_token: "secret" })).toThrow(
+    "Authorization",
+  );
+});
+
+test("preserve other token parameters and URLs containing a query", () => {
+  expect(withSearchParams("/login", { token: "code" })).toBe(
+    "/login?token=code",
+  );
+  expect(
+    withSearchParams("/preview_url", {
+      url: "https://example.org/?access_token=x",
+    }),
+  ).toBe("/preview_url?url=https%3A%2F%2Fexample.org%2F%3Faccess_token%3Dx");
+});
+
 test("empty search param", () => {
   expect(withSearchParams("/my_path", {})).toBe("/my_path");
 });

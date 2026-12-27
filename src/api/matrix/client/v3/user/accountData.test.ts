@@ -22,6 +22,7 @@ import {
   ImagePackRoomsContent,
   InvitePermissionConfigContent,
   KeyBackupContent,
+  MediaPreviewConfigContent,
   RecentEmojiContent,
 } from "./accountData.type";
 
@@ -124,6 +125,22 @@ test.each([false, true])("set the key backup preference to %s", (enabled) => {
   expect(putAccountData({ pathParams, body })).toEqual({
     method: "PUT",
     path: `/_matrix/client/v3/user/${encodeURIComponent(userId)}/account_data/m.key_backup`,
+    requireAuthentication: true,
+    body: JSON.stringify(body),
+  });
+});
+
+test("set global media preview and invite avatar preferences", () => {
+  const userId = "@test:server.name";
+  const pathParams = { userId, type: "m.media_preview_config" };
+  const body: MediaPreviewConfigContent = {
+    media_previews: "private",
+    invite_avatars: "off",
+  };
+
+  expect(putAccountData({ pathParams, body })).toEqual({
+    method: "PUT",
+    path: `/_matrix/client/v3/user/${encodeURIComponent(userId)}/account_data/m.media_preview_config`,
     requireAuthentication: true,
     body: JSON.stringify(body),
   });

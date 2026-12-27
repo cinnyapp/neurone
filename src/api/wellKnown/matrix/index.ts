@@ -17,5 +17,8 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
+export * from "./client";
+export * from "./client.type";
+
 export * from "./policyServer";
 export * from "./policyServer.type";

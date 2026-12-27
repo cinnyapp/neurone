@@ -69,3 +69,14 @@ test("server can advertise delayed event limits or disable scheduling", () => {
   expect(capabilities["m.delayed_events"]?.max_delay_ms).toBe(86400000);
   expect(capabilities["m.delayed_events"]?.max_scheduled).toBe(0);
 });
+
+test.each([false, true])(
+  "server can set URL preview availability to %s",
+  (enabled) => {
+    const { capabilities }: GetCapabilitiesOK = {
+      capabilities: { "m.preview_url": { enabled } },
+    };
+
+    expect(capabilities["m.preview_url"]?.enabled).toBe(enabled);
+  },
+);

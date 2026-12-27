@@ -47,6 +47,7 @@ export type GetCapabilitiesOK = {
     "m.account_moderation"?: AccountModerationCapability;
     "m.delayed_events"?: DelayedEventsCapability;
     "m.forget_forced_upon_leave"?: BooleanCapability;
+    "m.preview_url"?: BooleanCapability;
     "m.profile_fields"?: ProfileFieldsCapability;
   };
 };

@@ -19,7 +19,7 @@ limitations under the License.
 
 import { getRoomSummary } from "./roomSummary";
 
-test("get room summary request", () => {
+test("get a room summary without requiring authentication", () => {
   const roomIdOrAlias = "!roomId:server.name";
 
   expect(
@@ -32,6 +32,5 @@ test("get room summary request", () => {
   ).toEqual({
     method: "GET",
     path: `/_matrix/client/v1/room_summary/${encodeURIComponent(roomIdOrAlias)}?via=server.name`,
-    requireAuthentication: true,
   });
 });

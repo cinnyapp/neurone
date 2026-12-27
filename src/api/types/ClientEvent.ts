@@ -33,6 +33,7 @@ export type UnsignedData<
   knock_room_state?: StrippedStateEvent[];
   membership?: string;
   prev_content?: PrevContent;
+  prev_sender?: string;
   redacted_because?: RedirectedBecause;
   replaces_state?: string;
   sticky_duration_remaining_ms?: number;

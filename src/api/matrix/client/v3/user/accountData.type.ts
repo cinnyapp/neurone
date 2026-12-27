@@ -38,6 +38,11 @@ export type KeyBackupContent = {
   enabled: boolean;
 };
 
+export type MediaPreviewConfigContent = {
+  invite_avatars?: "off" | "on";
+  media_previews?: "off" | "private" | "on";
+};
+
 /**
  * getAccountData types
  */

@@ -18,7 +18,24 @@ limitations under the License.
 */
 
 import { getLogin, postLogin } from "./login";
-import { GetLoginOK, PostLoginBody } from "./login.type";
+import { GetLoginOK, PostLoginBody, PostLoginOK } from "./login.type";
+
+test("login can omit discovery or provide a new homeserver URL", () => {
+  const login: PostLoginOK = {
+    access_token: "token",
+    device_id: "DEVICE",
+    user_id: "@user:example.org",
+  };
+  const configured: PostLoginOK = {
+    ...login,
+    well_known: { "m.homeserver": { base_url: "https://matrix.example.org" } },
+  };
+
+  expect(login.well_known).toBeUndefined();
+  expect(configured.well_known?.["m.homeserver"].base_url).toBe(
+    "https://matrix.example.org",
+  );
+});
 
 test("get login flow request", () => {
   expect(getLogin({})).toEqual({

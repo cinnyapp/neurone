@@ -21,7 +21,7 @@ import { withSearchParams } from "../../../../utils";
 import { GetRoomSummaryEndpoint } from "./roomSummary.type";
 
 /**
- * https://spec.matrix.org/v1.15/client-server-api/#get_matrixclientv1room_summaryroomidoralias
+ * https://spec.matrix.org/v1.20/client-server-api/#get_matrixclientv1room_summaryroomidoralias
  */
 export const getRoomSummary: GetRoomSummaryEndpoint = ({
   pathParams,
@@ -35,6 +35,5 @@ export const getRoomSummary: GetRoomSummaryEndpoint = ({
   return {
     method: "GET",
     path,
-    requireAuthentication: true,
   };
 };

@@ -37,6 +37,10 @@ export const withSearchParams = (
      */
     if (value === undefined) return;
 
+    if (key === "access_token") {
+      throw new TypeError("Use the Authorization header for access tokens");
+    }
+
     if (Array.isArray(value)) {
       value.forEach((item) => appendParam(key, item));
       return;

@@ -1,6 +1,38 @@
 import { makeRequest } from "./request";
+import { getClient } from "../api/wellKnown/matrix";
+import { getRoomSummary } from "../api/matrix/client/v1/roomSummary";
 
 const baseUrl = "https://matrix.example.org";
+
+test("client discovery uses Fetch's default redirect handling", async () => {
+  const fetchFunc = jest.fn().mockResolvedValue(new Response());
+  const request = makeRequest(fetchFunc, baseUrl, {});
+  await request(getClient({}));
+
+  const [url, init] = fetchFunc.mock.calls[0];
+  const discovery = new Request(url, init);
+  expect(discovery.url).toBe(
+    "https://matrix.example.org/.well-known/matrix/client",
+  );
+  expect(discovery.redirect).toBe("follow");
+  expect(discovery.headers.has("Authorization")).toBe(false);
+});
+
+test("room summaries accept a bearer header without adding it to the URL", async () => {
+  const fetchFunc = jest.fn().mockResolvedValue(new Response());
+  const request = makeRequest(fetchFunc, baseUrl, {
+    headers: { Authorization: "Bearer token" },
+  });
+  await request(
+    getRoomSummary({ pathParams: { roomIdOrAlias: "#policy:server.name" } }),
+  );
+
+  const [url, init] = fetchFunc.mock.calls[0];
+  expect(url).toBe(
+    "https://matrix.example.org/_matrix/client/v1/room_summary/%23policy%3Aserver.name",
+  );
+  expect(init.headers.get("Authorization")).toBe("Bearer token");
+});
 
 test("makeRequest sends the endpoint request and returns the response", async () => {
   const response = new Response();

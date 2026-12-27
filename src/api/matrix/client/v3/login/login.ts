@@ -33,7 +33,7 @@ export const getLogin: GetLoginEndpoint = () => {
 };
 
 /**
- * https://spec.matrix.org/v1.17/client-server-api/#post_matrixclientv3login
+ * https://spec.matrix.org/v1.20/client-server-api/#post_matrixclientv3login
  */
 export const postLogin: PostLoginEndpoint = ({ body }) => {
   const path = "/_matrix/client/v3/login";

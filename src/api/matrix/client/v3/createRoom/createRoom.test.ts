@@ -60,3 +60,9 @@ test("create a version 12 room with additional creators", () => {
     body.creation_content?.additional_creators;
   expect(creators).toEqual(["@creator:server.name"]);
 });
+
+test("create a dedicated moderation policy room", () => {
+  const body: PostCreateRoomBody = { creation_content: { type: "m.policy" } };
+
+  expect(postCreateRoom({ body }).body).toBe(JSON.stringify(body));
+});

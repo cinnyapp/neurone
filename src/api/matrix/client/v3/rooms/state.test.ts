@@ -80,12 +80,18 @@ test("room state event response includes metadata for event format", () => {
     sender: "@user:server.name",
     state_key: "",
     type: "m.room.name",
-    unsigned: { replaces_state: "$previous" },
+    unsigned: {
+      prev_sender: "@previous:server.name",
+      replaces_state: "$previous",
+    },
   };
 
   expect(event.content.name).toBe(content.name);
   expect(event.state_key).toBe("");
   expect(event.unsigned?.replaces_state).toBe("$previous");
+  const prevSender: string | undefined = event.unsigned?.prev_sender;
+  expect(prevSender).toBe("@previous:server.name");
+  expect(event.unsigned?.prev_content).toBeUndefined();
 });
 
 test("put room state event request", () => {
