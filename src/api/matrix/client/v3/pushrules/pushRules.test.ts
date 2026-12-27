@@ -18,6 +18,7 @@ limitations under the License.
 */
 
 import {
+  getGlobalPushRules,
   getPushRules,
   getPushRule,
   putPushRule,
@@ -31,7 +32,15 @@ import {
 test("get push rules request", () => {
   expect(getPushRules({})).toEqual({
     method: "GET",
-    path: "/_matrix/client/v3/pushrules",
+    path: "/_matrix/client/v3/pushrules/",
+    requireAuthentication: true,
+  });
+});
+
+test("get the global push ruleset", () => {
+  expect(getGlobalPushRules({})).toEqual({
+    method: "GET",
+    path: "/_matrix/client/v3/pushrules/global/",
     requireAuthentication: true,
   });
 });

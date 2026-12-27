@@ -22,3 +22,6 @@ export * from "./client.type";
 
 export * from "./policyServer";
 export * from "./policyServer.type";
+
+export * from "./support";
+export * from "./support.type";

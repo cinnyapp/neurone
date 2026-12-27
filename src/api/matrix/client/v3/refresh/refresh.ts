@@ -20,10 +20,10 @@ limitations under the License.
 import { PostRefreshEndpoint } from "./refresh.type";
 
 /**
- * https://spec.matrix.org/v1.9/client-server-api/#post_matrixclientv3refresh
+ * https://spec.matrix.org/v1.20/client-server-api/#post_matrixclientv3refresh
  */
 export const postRefresh: PostRefreshEndpoint = ({ body }) => {
-  const path = "/_matrix/client/v3/login/refresh";
+  const path = "/_matrix/client/v3/refresh";
 
   return {
     method: "POST",

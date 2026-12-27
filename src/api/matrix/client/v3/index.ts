@@ -24,6 +24,7 @@ export * as createRoom from "./createRoom";
 export * as deleteDevices from "./deleteDevices";
 export * as devices from "./devices";
 export * as directory from "./directory";
+export * as events from "./events";
 export * as join from "./join";
 export * as joinedRooms from "./joinedRooms";
 export * as keys from "./keys";
