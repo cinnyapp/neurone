@@ -78,6 +78,8 @@ describe("RoomEncryption", () => {
       ...encrypted,
       type: "m.room.message",
       content: { msgtype: "m.text", body: "Hello" },
+      sticky: { duration_ms: 600000 },
+      unsigned: { sticky_duration_remaining_ms: 300000 },
     };
     olmMachine.decryptRoomEvent.mockResolvedValue({
       event: JSON.stringify(event),
@@ -92,6 +94,8 @@ describe("RoomEncryption", () => {
       TrustRequirement.Untrusted,
     );
     expect(result).toEqual([undefined, event]);
+    expect(result[1]?.sticky?.duration_ms).toBe(600000);
+    expect(result[1]?.unsigned?.sticky_duration_remaining_ms).toBe(300000);
   });
 
   it("returns a Megolm error instead of a decrypted event", async () => {

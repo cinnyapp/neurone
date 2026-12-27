@@ -41,11 +41,15 @@ export type PutSendPathParams = {
   eventType: string;
   txnId: string;
 };
+export type PutSendSearchParams = {
+  sticky_duration_ms?: number;
+};
 export type PutSendBody = object;
 export type PutSendOK = {
   event_id: string;
 };
 export type PutSendEndpoint = MatrixEndpoint<{
   pathParams: PutSendPathParams;
+  searchParams?: PutSendSearchParams;
   body: PutSendBody;
 }>;

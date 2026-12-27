@@ -17,13 +17,26 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
+import { withSearchParams } from "../../../../utils";
 import { PutSendEndpoint } from "./send.type";
+import { assertStickyDuration } from "./stickyDuration";
 
 /**
- * https://spec.matrix.org/v1.18/client-server-api/#put_matrixclientv3roomsroomidsendeventtypetxnid
+ * https://spec.matrix.org/v1.20/client-server-api/#put_matrixclientv3roomsroomidsendeventtypetxnid
  */
-export const putSend: PutSendEndpoint = ({ pathParams, body }) => {
-  const path = `/_matrix/client/v3/rooms/${encodeURIComponent(pathParams.roomId)}/send/${encodeURIComponent(pathParams.eventType)}/${encodeURIComponent(pathParams.txnId)}`;
+export const putSend: PutSendEndpoint = ({
+  pathParams,
+  searchParams,
+  body,
+}) => {
+  if (searchParams?.sticky_duration_ms !== undefined) {
+    assertStickyDuration(searchParams.sticky_duration_ms);
+  }
+
+  const path = withSearchParams(
+    `/_matrix/client/v3/rooms/${encodeURIComponent(pathParams.roomId)}/send/${encodeURIComponent(pathParams.eventType)}/${encodeURIComponent(pathParams.txnId)}`,
+    searchParams,
+  );
 
   return {
     method: "PUT",

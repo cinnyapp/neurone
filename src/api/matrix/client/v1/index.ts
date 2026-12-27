@@ -26,3 +26,4 @@ export * as mutualRooms from "./mutualRooms";
 export * as register from "./register";
 export * as rooms from "./rooms";
 export * as roomSummary from "./roomSummary";
+export * as rtc from "./rtc";

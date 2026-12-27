@@ -18,6 +18,7 @@ limitations under the License.
 */
 
 import { PutDelayedEventEndpoint } from "./delayedEvent.type";
+import { assertStickyDuration } from "./stickyDuration";
 
 /**
  * https://spec.matrix.org/v1.20/client-server-api/#put_matrixclientv3roomsroomiddelayed_eventeventtypetxnid
@@ -34,14 +35,7 @@ export const putDelayedEvent: PutDelayedEventEndpoint = ({
     if (body.state_key !== undefined) {
       throw new TypeError("Cannot set both state_key and sticky_duration_ms");
     }
-    if (
-      !Number.isSafeInteger(body.sticky_duration_ms) ||
-      body.sticky_duration_ms <= 0
-    ) {
-      throw new TypeError(
-        "Expected sticky_duration_ms to be a positive integer",
-      );
-    }
+    assertStickyDuration(body.sticky_duration_ms);
   }
 
   const path = `/_matrix/client/v3/rooms/${encodeURIComponent(pathParams.roomId)}/delayed_event/${encodeURIComponent(pathParams.eventType)}/${encodeURIComponent(pathParams.txnId)}`;

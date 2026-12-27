@@ -19,6 +19,10 @@ limitations under the License.
 
 import { StrippedStateEvent } from "./StrippedStateEvent";
 
+export type StickyData = {
+  duration_ms?: number;
+};
+
 export type UnsignedData<
   PrevContent extends object = object,
   RedirectedBecause extends MessageEvent = MessageEvent,
@@ -31,6 +35,7 @@ export type UnsignedData<
   prev_content?: PrevContent;
   redacted_because?: RedirectedBecause;
   replaces_state?: string;
+  sticky_duration_remaining_ms?: number;
   transaction_id?: string;
   [key: string]: unknown;
 };
@@ -45,6 +50,7 @@ export type MessageEvent<
   type: string;
   content: EventContent;
   origin_server_ts: number;
+  sticky?: StickyData;
   unsigned?: UnsignedData;
 };
 
@@ -72,5 +78,5 @@ export type StateEventWithoutRoomId<
 
 export type MessageEventWithoutRoomId<
   EventContent extends object = object,
-  UnsignedData extends object = object,
-> = Omit<MessageEvent<EventContent, UnsignedData>, "room_id">;
+  Unsigned extends object = UnsignedData,
+> = Omit<MessageEvent<EventContent, Unsigned>, "room_id">;

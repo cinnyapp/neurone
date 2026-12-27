@@ -57,6 +57,9 @@ export type JoinRoom = {
   };
   state?: RoomState;
   state_after?: RoomState;
+  sticky?: {
+    events?: ClientEventWithoutRoomId[];
+  };
   summary?: RoomSummary;
   timeline?: Timeline;
   unread_notifications?: UnreadNotificationCounts;

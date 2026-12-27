@@ -5,6 +5,7 @@ import {
 } from "@matrix-org/matrix-sdk-crypto-wasm";
 import type { OutgoingRequests } from "../OutgoingRequests";
 import { Device } from "./Device";
+import type { RtcEncryptionKeyContent } from "../../../api/matrix/client/v1/rtc";
 
 describe("Device", () => {
   const send = jest.fn();
@@ -28,6 +29,10 @@ describe("Device", () => {
   };
   const outgoing = { send } as unknown as OutgoingRequests;
   const device = new Device(outgoing, source as unknown as RustDevice);
+
+  beforeEach(() => {
+    jest.resetAllMocks();
+  });
 
   it("exposes the device identity and trust flags", () => {
     expect(device).toMatchObject({
@@ -68,6 +73,23 @@ describe("Device", () => {
     send.mockResolvedValue(response);
     await expect(device.verify()).resolves.toBe(response);
     expect(send).toHaveBeenCalledWith(request);
+  });
+
+  it("encrypts a MatrixRTC media key for a device", async () => {
+    const content: RtcEncryptionKeyContent = {
+      media_key: { index: 0, key: "dGVzdA" },
+      member_id: "member-id",
+      room_id: "!room:server.name",
+    };
+    source.encryptToDeviceEvent.mockResolvedValue("encrypted");
+    await expect(
+      device.encryptToDeviceEvent("m.rtc.encryption_key", content),
+    ).resolves.toBe("encrypted");
+    expect(source.encryptToDeviceEvent).toHaveBeenCalledWith(
+      "m.rtc.encryption_key",
+      content,
+      null,
+    );
   });
 
   it("encrypts to-device events with the requested sharing strategy", async () => {

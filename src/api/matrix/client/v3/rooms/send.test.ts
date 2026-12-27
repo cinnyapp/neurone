@@ -20,6 +20,37 @@ limitations under the License.
 import { putSend } from "./send";
 import { ImageInfo } from "./send.type";
 
+test.each([0, -1, 1.5, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1])(
+  "reject invalid sticky_duration_ms %s",
+  (sticky_duration_ms) => {
+    const pathParams = {
+      roomId: "!room:server.name",
+      eventType: "m.room.message",
+      txnId: "txn",
+    };
+    const searchParams = { sticky_duration_ms };
+    expect(() => putSend({ pathParams, searchParams, body: {} })).toThrow(
+      "sticky_duration_ms",
+    );
+  },
+);
+
+test("send the requested sticky duration in the query and preserve the body", () => {
+  const pathParams = {
+    roomId: "!room:server.name",
+    eventType: "org.example/notice",
+    txnId: "txn/1",
+  };
+  const body = { sticky_key: "key", text: "Hello" };
+  const searchParams = { sticky_duration_ms: 600000 };
+  expect(putSend({ pathParams, searchParams, body })).toEqual({
+    method: "PUT",
+    path: "/_matrix/client/v3/rooms/!room%3Aserver.name/send/org.example%2Fnotice/txn%2F1?sticky_duration_ms=600000",
+    requireAuthentication: true,
+    body: JSON.stringify(body),
+  });
+});
+
 test("put send message request", () => {
   const roomId = "!roomId:server.name";
   const eventType = "evt_type";
