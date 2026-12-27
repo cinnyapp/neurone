@@ -24,6 +24,7 @@ export type UnsignedData<
   RedirectedBecause extends MessageEvent = MessageEvent,
 > = {
   age?: number;
+  delay_id?: string;
   invite_room_state?: StrippedStateEvent[];
   knock_room_state?: StrippedStateEvent[];
   membership?: string;

@@ -58,3 +58,14 @@ test("server can advertise automatic room forgetting on leave", () => {
 
   expect(capabilities["m.forget_forced_upon_leave"]?.enabled).toBe(true);
 });
+
+test("server can advertise delayed event limits or disable scheduling", () => {
+  const { capabilities }: GetCapabilitiesOK = {
+    capabilities: {
+      "m.delayed_events": { max_delay_ms: 86400000, max_scheduled: 0 },
+    },
+  };
+
+  expect(capabilities["m.delayed_events"]?.max_delay_ms).toBe(86400000);
+  expect(capabilities["m.delayed_events"]?.max_scheduled).toBe(0);
+});

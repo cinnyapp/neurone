@@ -31,6 +31,11 @@ export type BooleanCapability = {
   enabled: boolean;
 };
 
+export type DelayedEventsCapability = {
+  max_delay_ms: number;
+  max_scheduled: number;
+};
+
 export type ProfileFieldsCapability = {
   enabled: boolean;
   allowed?: string[];
@@ -40,6 +45,7 @@ export type ProfileFieldsCapability = {
 export type GetCapabilitiesOK = {
   capabilities: Record<string, object> & {
     "m.account_moderation"?: AccountModerationCapability;
+    "m.delayed_events"?: DelayedEventsCapability;
     "m.forget_forced_upon_leave"?: BooleanCapability;
     "m.profile_fields"?: ProfileFieldsCapability;
   };

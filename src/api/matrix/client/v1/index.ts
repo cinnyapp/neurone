@@ -19,6 +19,7 @@ limitations under the License.
 
 export * as admin from "./admin";
 export * as authMetadata from "./authMetadata";
+export * as delayedEvents from "./delayedEvents";
 export * as login from "./login";
 export * as media from "./media";
 export * as mutualRooms from "./mutualRooms";
