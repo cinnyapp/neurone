@@ -103,18 +103,33 @@ describe("KeyBackup", () => {
     expect(result).toEqual({ imported: 1, total: 2 });
   });
 
-  it("propagates a decryption failure before importing keys", async () => {
+  it("continues importing valid sessions after a decryption failure", async () => {
+    const log = jest.spyOn(console, "error").mockImplementation(() => {});
     const error = new Error("Decryption failed");
-    const decryptV1 = jest.fn(() => {
-      throw error;
-    });
+    const decrypted = { session_key: "test-key", room_id: roomId };
+    const decryptV1 = jest
+      .fn()
+      .mockImplementationOnce(() => {
+        throw error;
+      })
+      .mockReturnValueOnce(JSON.stringify(decrypted));
     machine.getBackupKeys.mockResolvedValue({ decryptionKey: { decryptV1 } });
-    await expect(
-      backup.importBackup(
-        { [roomId]: { sessions: { one: session } } },
-        jest.fn(),
-      ),
-    ).rejects.toBe(error);
-    expect(machine.importBackedUpRoomKeys).not.toHaveBeenCalled();
+    machine.importBackedUpRoomKeys.mockResolvedValue({
+      importedCount: 1,
+      totalCount: 1,
+    });
+
+    const result = await backup.importBackup(
+      { [roomId]: { sessions: { failed: session, valid: session } } },
+      jest.fn(),
+    );
+
+    expect(log).toHaveBeenCalledWith(error);
+    const [rooms] = machine.importBackedUpRoomKeys.mock.calls[0];
+    const [[, keys]] = rooms;
+    expect(keys).toEqual(
+      new Map([["valid", { ...decrypted, session_id: "valid" }]]),
+    );
+    expect(result).toEqual({ imported: 1, total: 1 });
   });
 });
