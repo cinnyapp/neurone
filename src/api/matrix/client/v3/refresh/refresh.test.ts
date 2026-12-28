@@ -26,7 +26,7 @@ test("post refresh login token request", () => {
 
   expect(postRefresh({ body })).toEqual({
     method: "POST",
-    path: "/_matrix/client/v3/login/refresh",
+    path: "/_matrix/client/v3/refresh",
     rateLimited: true,
     body: JSON.stringify(body),
   });

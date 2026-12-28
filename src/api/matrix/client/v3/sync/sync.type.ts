@@ -38,6 +38,10 @@ export type Timeline = {
   prev_batch?: string;
 };
 
+export type RoomState = {
+  events?: StateEventWithoutRoomId[];
+};
+
 export type InviteRoom = {
   invite_state?: {
     events?: StrippedStateEvent[];
@@ -51,8 +55,10 @@ export type JoinRoom = {
   ephemeral?: {
     events?: EphemeralEvent[];
   };
-  state?: {
-    events?: StateEventWithoutRoomId[];
+  state?: RoomState;
+  state_after?: RoomState;
+  sticky?: {
+    events?: ClientEventWithoutRoomId[];
   };
   summary?: RoomSummary;
   timeline?: Timeline;
@@ -70,9 +76,8 @@ export type LeaveRoom = {
   account_data?: {
     events?: AccountDataEvent[];
   };
-  state?: {
-    events?: StateEventWithoutRoomId[];
-  };
+  state?: RoomState;
+  state_after?: RoomState;
   timeline?: Timeline;
 };
 
@@ -85,6 +90,7 @@ export type GetSyncSearchParams = {
   set_presence?: Presence;
   since?: string;
   timeout?: number;
+  use_state_after?: boolean;
 };
 
 export type GetSyncOK = {

@@ -24,7 +24,7 @@ import {
 } from "./publicRooms.type";
 
 /**
- * https://spec.matrix.org/v1.9/client-server-api/#get_matrixclientv3publicrooms
+ * https://spec.matrix.org/v1.19/client-server-api/#get_matrixclientv3publicrooms
  */
 export const getPublicRooms: GetPublicRoomsEndpoint = ({ searchParams }) => {
   const path = withSearchParams(`/_matrix/client/v3/publicRooms`, searchParams);
@@ -36,7 +36,7 @@ export const getPublicRooms: GetPublicRoomsEndpoint = ({ searchParams }) => {
 };
 
 /**
- * https://spec.matrix.org/v1.9/client-server-api/#post_matrixclientv3publicrooms
+ * https://spec.matrix.org/v1.19/client-server-api/#post_matrixclientv3publicrooms
  */
 export const postPublicRooms: PostPublicRoomsEndpoint = ({
   searchParams,

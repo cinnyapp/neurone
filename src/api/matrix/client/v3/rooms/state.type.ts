@@ -41,10 +41,18 @@ export type GetStateEventPathParams = {
   stateKey: string;
 };
 
-export type GetStateEventOK<Content extends object> = Content;
+export type GetStateEventSearchParams = {
+  format?: "content" | "event";
+};
+
+export type GetStateEventOK<
+  Content extends object,
+  Format extends GetStateEventSearchParams["format"] = "content",
+> = Format extends "event" ? StateEvent<Content> : Content;
 
 export type GetStateEventEndpoint = MatrixEndpoint<{
   pathParams: GetStateEventPathParams;
+  searchParams?: GetStateEventSearchParams;
 }>;
 
 /**

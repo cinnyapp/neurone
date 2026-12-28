@@ -20,7 +20,7 @@ limitations under the License.
 import { PostReportEndpoint, PostReportEventIdEndpoint } from "./report.type";
 
 /**
- * https://spec.matrix.org/v1.13/client-server-api/#post_matrixclientv3roomsroomidreport
+ * https://spec.matrix.org/v1.18/client-server-api/#post_matrixclientv3roomsroomidreport
  */
 export const postReport: PostReportEndpoint = ({ pathParams, body }) => {
   const path = `/_matrix/client/v3/rooms/${encodeURIComponent(pathParams.roomId)}/report`;
@@ -28,24 +28,27 @@ export const postReport: PostReportEndpoint = ({ pathParams, body }) => {
   return {
     method: "POST",
     path,
+    rateLimited: true,
     requireAuthentication: true,
-    body: JSON.stringify(body ?? {}),
+    body: JSON.stringify(body ?? { reason: "" }),
   };
 };
 
 /**
- * https://spec.matrix.org/v1.9/client-server-api/#post_matrixclientv3roomsroomidreporteventid
+ * https://spec.matrix.org/v1.18/client-server-api/#post_matrixclientv3roomsroomidreporteventid
  */
 export const postReportEventId: PostReportEventIdEndpoint = ({
   pathParams,
   body,
 }) => {
   const path = `/_matrix/client/v3/rooms/${encodeURIComponent(pathParams.roomId)}/report/${encodeURIComponent(pathParams.eventId)}`;
+  const report = { ...body };
+  if ("score" in report) delete report.score;
 
   return {
     method: "POST",
     path,
     requireAuthentication: true,
-    body: JSON.stringify(body ?? {}),
+    body: JSON.stringify(report),
   };
 };

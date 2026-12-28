@@ -30,7 +30,7 @@ export type GetAuthMetadataOK = {
   device_authorization_endpoint?: string;
   grant_types_supported: string[];
   issuer: string;
-  prompt_values_supported?: string;
+  prompt_values_supported?: string[];
   registration_endpoint: string;
   response_modes_supported: string[];
   response_types_supported: string[];

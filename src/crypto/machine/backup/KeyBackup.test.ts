@@ -1,6 +1,7 @@
 import type { OlmMachine } from "@matrix-org/matrix-sdk-crypto-wasm";
 import type { OutgoingRequests } from "../OutgoingRequests";
 import { KeyBackup } from "./KeyBackup";
+import type { MegolmSessionData } from "./types";
 
 describe("KeyBackup", () => {
   const machine = {
@@ -71,7 +72,11 @@ describe("KeyBackup", () => {
 
   it("skips incomplete sessions and imports valid keys under the correct room and session IDs", async () => {
     const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
-    const decrypted = { session_key: "test-key", room_id: roomId };
+    const decrypted: Partial<MegolmSessionData> = {
+      session_key: "test-key",
+      room_id: roomId,
+      shared_history: true,
+    };
     const decryptV1 = jest.fn().mockReturnValue(JSON.stringify(decrypted));
     machine.getBackupKeys.mockResolvedValue({ decryptionKey: { decryptV1 } });
     machine.importBackedUpRoomKeys.mockResolvedValue({
@@ -103,16 +108,17 @@ describe("KeyBackup", () => {
     expect(result).toEqual({ imported: 1, total: 2 });
   });
 
-  it("continues importing valid sessions after a decryption failure", async () => {
+  it("skips an undecryptable session and imports the remaining keys", async () => {
     const log = jest.spyOn(console, "error").mockImplementation(() => {});
     const error = new Error("Decryption failed");
-    const decrypted = { session_key: "test-key", room_id: roomId };
     const decryptV1 = jest
       .fn()
       .mockImplementationOnce(() => {
         throw error;
       })
-      .mockReturnValueOnce(JSON.stringify(decrypted));
+      .mockReturnValue(
+        JSON.stringify({ session_key: "valid", shared_history: true }),
+      );
     machine.getBackupKeys.mockResolvedValue({ decryptionKey: { decryptV1 } });
     machine.importBackedUpRoomKeys.mockResolvedValue({
       importedCount: 1,
@@ -120,15 +126,21 @@ describe("KeyBackup", () => {
     });
 
     const result = await backup.importBackup(
-      { [roomId]: { sessions: { failed: session, valid: session } } },
+      { [roomId]: { sessions: { bad: session, good: session } } },
       jest.fn(),
     );
 
     expect(log).toHaveBeenCalledWith(error);
     const [rooms] = machine.importBackedUpRoomKeys.mock.calls[0];
-    const [[, keys]] = rooms;
+    const [[room, keys]] = rooms;
+    expect(String(room)).toBe(roomId);
     expect(keys).toEqual(
-      new Map([["valid", { ...decrypted, session_id: "valid" }]]),
+      new Map([
+        [
+          "good",
+          { session_id: "good", session_key: "valid", shared_history: true },
+        ],
+      ]),
     );
     expect(result).toEqual({ imported: 1, total: 1 });
   });

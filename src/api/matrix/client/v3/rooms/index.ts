@@ -26,6 +26,9 @@ export * from "./ban.type";
 export * from "./context";
 export * from "./context.type";
 
+export * from "./delayedEvent";
+export * from "./delayedEvent.type";
+
 export * from "./event";
 export * from "./event.type";
 

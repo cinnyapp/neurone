@@ -17,9 +17,13 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
+export * as admin from "./admin";
 export * as authMetadata from "./authMetadata";
+export * as delayedEvents from "./delayedEvents";
 export * as login from "./login";
 export * as media from "./media";
+export * as mutualRooms from "./mutualRooms";
 export * as register from "./register";
 export * as rooms from "./rooms";
 export * as roomSummary from "./roomSummary";
+export * as rtc from "./rtc";

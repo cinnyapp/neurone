@@ -24,7 +24,7 @@ import {
 } from "./sso.type";
 
 /**
- * https://spec.matrix.org/v1.9/client-server-api/#get_matrixclientv3loginssoredirect
+ * https://spec.matrix.org/v1.18/client-server-api/#get_matrixclientv3loginssoredirect
  */
 export const getSSORedirect: GetSSORedirectEndpoint = ({ searchParams }) => {
   const path = withSearchParams(
@@ -38,7 +38,7 @@ export const getSSORedirect: GetSSORedirectEndpoint = ({ searchParams }) => {
   };
 };
 /**
- * https://spec.matrix.org/v1.9/client-server-api/#get_matrixclientv3loginssoredirectidpid
+ * https://spec.matrix.org/v1.18/client-server-api/#get_matrixclientv3loginssoredirectidpid
  */
 export const getSSORedirectIdpId: GetSSORedirectIdpIdEndpoint = ({
   pathParams,

@@ -18,6 +18,7 @@ limitations under the License.
 */
 
 import { getRoomAccountData, putRoomAccountData } from "./roomAccountData";
+import { MediaPreviewConfigContent } from "./accountData.type";
 
 test("get room account data request", () => {
   const userId = "@test:server.name";
@@ -62,4 +63,19 @@ test("put room account data request", () => {
     requireAuthentication: true,
     body: JSON.stringify(body),
   });
+});
+
+test("override or clear individual media preview preferences for a room", () => {
+  const userId = "@test:server.name";
+  const roomId = "!roomId:server.name";
+  const pathParams = { userId, roomId, type: "m.media_preview_config" };
+  const body: MediaPreviewConfigContent = { media_previews: "off" };
+
+  expect(putRoomAccountData({ pathParams, body })).toEqual({
+    method: "PUT",
+    path: `/_matrix/client/v3/user/${encodeURIComponent(userId)}/rooms/${encodeURIComponent(roomId)}/account_data/m.media_preview_config`,
+    requireAuthentication: true,
+    body: JSON.stringify(body),
+  });
+  expect(putRoomAccountData({ pathParams, body: {} }).body).toBe("{}");
 });

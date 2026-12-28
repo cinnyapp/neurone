@@ -27,15 +27,15 @@ import {
 } from "../../../../types";
 
 export type PaginationChunk = {
-  chunk: [];
+  chunk: ClientEvent[];
   end: string;
   start?: string;
 };
 
 export type RoomInfo = {
-  account_data?: AccountDataEvent;
+  account_data?: AccountDataEvent[];
   membership?: RoomMembership;
-  messages?: ClientEvent[];
+  messages?: PaginationChunk;
   room_id: string;
   state?: StateEvent[];
   visibility?: DirectoryRoomVisibility;
@@ -47,7 +47,7 @@ export type RoomInfo = {
 export type GetInitialSyncPathParams = {
   roomId: string;
 };
-export type GetInitialSyncOK = Record<string, never>;
+export type GetInitialSyncOK = RoomInfo;
 export type GetInitialSyncEndpoint = MatrixEndpoint<{
   pathParams: GetInitialSyncPathParams;
 }>;

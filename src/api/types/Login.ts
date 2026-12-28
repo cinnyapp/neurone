@@ -28,4 +28,5 @@ export type LoginFlow = {
   type: string;
   get_login_token?: boolean;
   identity_providers?: IdentityProvider[];
+  oauth_aware_preferred?: boolean;
 };

@@ -41,3 +41,20 @@ test("post join room with alias or id request", () => {
     body: JSON.stringify(body),
   });
 });
+
+test("join a version 12 room using a domainless room ID and via servers", () => {
+  const roomIdOrAlias = "!abcdefghijklmnopqrstuvwxyz0123456789_-ABCDE";
+
+  expect(
+    postJoin({
+      pathParams: { roomIdOrAlias },
+      searchParams: { via: ["one.example", "two.example"] },
+    }),
+  ).toEqual({
+    method: "POST",
+    path: `/_matrix/client/v3/join/${roomIdOrAlias}?via=one.example&via=two.example`,
+    rateLimited: true,
+    requireAuthentication: true,
+    body: "{}",
+  });
+});

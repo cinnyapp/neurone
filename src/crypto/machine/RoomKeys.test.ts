@@ -1,11 +1,18 @@
 import {
+  Attachment,
+  CollectStrategy,
+  DeviceId,
+  EncryptedAttachment,
   EncryptionAlgorithm,
   HistoryVisibility,
   OlmMachine,
   StoredRoomKeyBundleData,
+  UserId,
 } from "@matrix-org/matrix-sdk-crypto-wasm";
 import type { OutgoingRequests } from "./OutgoingRequests";
+import { RoomEncryption } from "./RoomEncryption";
 import { RoomKeys } from "./RoomKeys";
+import type { MegolmSessionData } from "./backup";
 
 describe("RoomKeys", () => {
   const roomId = "!room:example.org";
@@ -96,6 +103,77 @@ describe("RoomKeys", () => {
     expect(sendMultiple).not.toHaveBeenCalled();
   });
 
+  it("rotates sessions and withholds private history from a room key bundle", async () => {
+    const olm = await OlmMachine.initialize(
+      new UserId(inviter),
+      new DeviceId("ALICE"),
+    );
+    try {
+      const roomKeys = new RoomKeys(olm, {
+        sendMultiple,
+      } as unknown as OutgoingRequests);
+      const encryption = new RoomEncryption(olm);
+      const sessions = new Map<string, boolean>();
+      for (const historyVisibility of [
+        "joined",
+        "shared",
+        "invited",
+        "world_readable",
+      ] as const) {
+        await roomKeys.shareRoomKey(roomId, [], {
+          ...settings,
+          historyVisibility,
+        });
+        const event = await encryption.encryptMessageEvent(
+          roomId,
+          "m.room.message",
+          {
+            msgtype: "m.text",
+            body: "Hello",
+          },
+        );
+        sessions.set(
+          JSON.parse(event).session_id,
+          historyVisibility === "shared" ||
+            historyVisibility === "world_readable",
+        );
+      }
+      expect(sessions.size).toBe(4);
+      const exported: MegolmSessionData[] = JSON.parse(
+        await roomKeys.exportRoomKeysToJson(),
+      );
+      expect(
+        new Map(exported.map((key) => [key.session_id, key.shared_history])),
+      ).toEqual(sessions);
+
+      const bundle = await roomKeys.bundleRoomKeys(roomId);
+      if (!bundle?.mediaEncryptionInfo)
+        throw new Error("Missing encrypted bundle");
+      const data = Attachment.decrypt(
+        new EncryptedAttachment(
+          bundle.encryptedData,
+          bundle.mediaEncryptionInfo,
+        ),
+      );
+      const { room_keys, withheld } = JSON.parse(
+        new TextDecoder().decode(data),
+      );
+      expect(room_keys).toHaveLength(2);
+      expect(withheld).toHaveLength(2);
+      for (const key of room_keys) {
+        expect(sessions.get(key.session_id)).toBe(true);
+        expect(key.room_id).toBe(roomId);
+      }
+      for (const key of withheld) {
+        expect(sessions.get(key.session_id)).toBe(false);
+        expect(key.code).toBe("m.history_not_shared");
+        expect(key).not.toHaveProperty("session_key");
+      }
+    } finally {
+      olm.close();
+    }
+  });
+
   it("returns the bundle data and shares its media reference", async () => {
     const data = {
       encryptedData: new Uint8Array([1, 2]),
@@ -111,7 +189,7 @@ describe("RoomKeys", () => {
       "mxc://example.org/file",
       data.mediaEncryptionInfo,
     );
-    const [user, room, uri, info] =
+    const [user, room, uri, info, strategy] =
       machine.shareRoomKeyBundleData.mock.calls[0];
     expect([String(user), String(room), uri, info]).toEqual([
       inviter,
@@ -119,6 +197,7 @@ describe("RoomKeys", () => {
       "mxc://example.org/file",
       "info",
     ]);
+    expect(strategy.eq(CollectStrategy.identityBasedStrategy())).toBe(true);
     expect(sendMultiple).toHaveBeenCalledWith(requests);
   });
 

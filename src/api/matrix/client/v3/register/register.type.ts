@@ -32,6 +32,7 @@ export type PostRegisterBody = {
   initial_device_display_name?: string;
   password?: string;
   refresh_token?: boolean;
+  type?: "m.login.application_service";
   username?: string;
 };
 export type PostRegisterOK = {

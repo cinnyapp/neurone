@@ -18,7 +18,24 @@ limitations under the License.
 */
 
 import { getLogin, postLogin } from "./login";
-import { PostLoginBody } from "./login.type";
+import { GetLoginOK, PostLoginBody, PostLoginOK } from "./login.type";
+
+test("login can omit discovery or provide a new homeserver URL", () => {
+  const login: PostLoginOK = {
+    access_token: "token",
+    device_id: "DEVICE",
+    user_id: "@user:example.org",
+  };
+  const configured: PostLoginOK = {
+    ...login,
+    well_known: { "m.homeserver": { base_url: "https://matrix.example.org" } },
+  };
+
+  expect(login.well_known).toBeUndefined();
+  expect(configured.well_known?.["m.homeserver"].base_url).toBe(
+    "https://matrix.example.org",
+  );
+});
 
 test("get login flow request", () => {
   expect(getLogin({})).toEqual({
@@ -26,6 +43,18 @@ test("get login flow request", () => {
     path: "/_matrix/client/v3/login",
     rateLimited: true,
   });
+});
+
+test("login flows can indicate a preferred SSO flow", () => {
+  const login: GetLoginOK = {
+    flows: [
+      { type: "m.login.password" },
+      { type: "m.login.sso", oauth_aware_preferred: true },
+    ],
+  };
+
+  const preferred = login.flows?.find((flow) => flow.oauth_aware_preferred);
+  expect(preferred?.type).toBe("m.login.sso");
 });
 
 test("post login request", () => {
@@ -42,6 +71,21 @@ test("post login request", () => {
     method: "POST",
     path: "/_matrix/client/v3/login",
     rateLimited: true,
+    body: JSON.stringify(body),
+  });
+});
+
+test("application service login requires authentication", () => {
+  const body: PostLoginBody = {
+    type: "m.login.application_service",
+    identifier: { type: "m.id.user", user: "_bridge_user" },
+  };
+
+  expect(postLogin({ body })).toEqual({
+    method: "POST",
+    path: "/_matrix/client/v3/login",
+    rateLimited: true,
+    requireAuthentication: true,
     body: JSON.stringify(body),
   });
 });

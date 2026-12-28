@@ -18,6 +18,7 @@ limitations under the License.
 */
 
 import { getSync } from "./sync";
+import { GetSyncOK } from "./sync.type";
 
 test("sync request with no search params", () => {
   const syncRequest = getSync({});
@@ -56,4 +57,40 @@ test("sync request with multiple search params", () => {
     path: "/_matrix/client/v3/sync?set_presence=offline&full_state=true",
     requireAuthentication: true,
   });
+});
+
+test.each([true, false])("sync request with use_state_after=%s", (value) => {
+  expect(getSync({ searchParams: { use_state_after: value } })).toEqual({
+    method: "GET",
+    path: `/_matrix/client/v3/sync?use_state_after=${value}`,
+    requireAuthentication: true,
+  });
+});
+
+test("sync state after the timeline for joined and left rooms", () => {
+  const roomId = "!roomId:server.name";
+  const leftRoomId = "!left:server.name";
+  const event = {
+    content: { name: "Room" },
+    event_id: "$eventId",
+    origin_server_ts: 123,
+    sender: "@user:server.name",
+    state_key: "",
+    type: "m.room.name",
+    unsigned: { replaces_state: "$previous" },
+  };
+  const sync: GetSyncOK = {
+    next_batch: "next",
+    rooms: {
+      join: { [roomId]: { state_after: { events: [event] } } },
+      leave: { [leftRoomId]: { state_after: { events: [] } } },
+    },
+  };
+
+  expect(sync.rooms?.join?.[roomId].state_after?.events).toEqual([event]);
+  expect(
+    sync.rooms?.join?.[roomId].state_after?.events?.[0].unsigned
+      ?.replaces_state,
+  ).toBe("$previous");
+  expect(sync.rooms?.leave?.[leftRoomId].state_after?.events).toEqual([]);
 });

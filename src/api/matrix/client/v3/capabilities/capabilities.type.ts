@@ -22,7 +22,33 @@ import { MatrixEndpoint } from "../../../../MatrixEndpoint";
 /**
  * getCapabilities types
  */
+export type AccountModerationCapability = {
+  lock?: boolean;
+  suspend?: boolean;
+};
+
+export type BooleanCapability = {
+  enabled: boolean;
+};
+
+export type DelayedEventsCapability = {
+  max_delay_ms: number;
+  max_scheduled: number;
+};
+
+export type ProfileFieldsCapability = {
+  enabled: boolean;
+  allowed?: string[];
+  disallowed?: string[];
+};
+
 export type GetCapabilitiesOK = {
-  capabilities: Record<string, object>;
+  capabilities: Record<string, object> & {
+    "m.account_moderation"?: AccountModerationCapability;
+    "m.delayed_events"?: DelayedEventsCapability;
+    "m.forget_forced_upon_leave"?: BooleanCapability;
+    "m.preview_url"?: BooleanCapability;
+    "m.profile_fields"?: ProfileFieldsCapability;
+  };
 };
 export type GetCapabilitiesEndpoint = MatrixEndpoint<object>;

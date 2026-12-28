@@ -20,6 +20,7 @@ limitations under the License.
 import { withSearchParams } from "../../../../utils";
 import {
   DeletePushRuleEndpoint,
+  GetGlobalPushRulesEndpoint,
   GetPushRuleActionsEndpoint,
   GetPushRuleEnabledEndpoint,
   GetPushRuleEndpoint,
@@ -30,10 +31,23 @@ import {
 } from "./pushRules.type";
 
 /**
- * https://spec.matrix.org/v1.9/client-server-api/#get_matrixclientv3pushrules
+ * https://spec.matrix.org/v1.20/client-server-api/#get_matrixclientv3pushrules
  */
 export const getPushRules: GetPushRulesEndpoint = () => {
-  const path = "/_matrix/client/v3/pushrules";
+  const path = "/_matrix/client/v3/pushrules/";
+
+  return {
+    method: "GET",
+    path,
+    requireAuthentication: true,
+  };
+};
+
+/**
+ * https://spec.matrix.org/v1.20/client-server-api/#get_matrixclientv3pushrulesglobal
+ */
+export const getGlobalPushRules: GetGlobalPushRulesEndpoint = () => {
+  const path = "/_matrix/client/v3/pushrules/global/";
 
   return {
     method: "GET",

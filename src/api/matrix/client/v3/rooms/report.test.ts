@@ -29,9 +29,25 @@ test("post room report request", () => {
   expect(postReport({ pathParams: { roomId }, body })).toEqual({
     method: "POST",
     path: `/_matrix/client/v3/rooms/${encodeURIComponent(roomId)}/report`,
+    rateLimited: true,
     requireAuthentication: true,
     body: JSON.stringify(body),
   });
+});
+
+test("room report supplies a blank reason when the body is omitted", () => {
+  const pathParams = { roomId: "!roomId:server.name" };
+  expect(postReport({ pathParams }).body).toBe(JSON.stringify({ reason: "" }));
+});
+
+test("event report omits the removed score field", () => {
+  const pathParams = { roomId: "!roomId:server.name", eventId: "$event" };
+  const body = { reason: "spam", score: -100, "org.example.category": "abuse" };
+
+  expect(postReportEventId({ pathParams, body }).body).toBe(
+    JSON.stringify({ reason: "spam", "org.example.category": "abuse" }),
+  );
+  expect(postReportEventId({ pathParams }).body).toBe("{}");
 });
 
 test("post event report request", () => {

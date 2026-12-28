@@ -38,3 +38,18 @@ test("post upgrade room request", () => {
     body: JSON.stringify(body),
   });
 });
+
+test("upgrade a room to version 12 with additional creators", () => {
+  const roomId = "!roomId:server.name";
+  const body = {
+    new_version: "12",
+    additional_creators: ["@creator:server.name"],
+  };
+
+  expect(postUpgrade({ pathParams: { roomId }, body })).toEqual({
+    method: "POST",
+    path: `/_matrix/client/v3/rooms/${encodeURIComponent(roomId)}/upgrade`,
+    requireAuthentication: true,
+    body: JSON.stringify(body),
+  });
+});

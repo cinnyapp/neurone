@@ -18,6 +18,13 @@ limitations under the License.
 */
 
 import { getAccountData, putAccountData } from "./accountData";
+import {
+  ImagePackRoomsContent,
+  InvitePermissionConfigContent,
+  KeyBackupContent,
+  MediaPreviewConfigContent,
+  RecentEmojiContent,
+} from "./accountData.type";
 
 test("get account data request", () => {
   const userId = "@test:server.name";
@@ -55,6 +62,85 @@ test("put account data request", () => {
   ).toEqual({
     method: "PUT",
     path: `/_matrix/client/v3/user/${encodeURIComponent(userId)}/account_data/${encodeURIComponent(type)}`,
+    requireAuthentication: true,
+    body: JSON.stringify(body),
+  });
+});
+
+test("block invites and restore normal invites with empty account data", () => {
+  const userId = "@test:server.name";
+  const pathParams = { userId, type: "m.invite_permission_config" };
+  const body: InvitePermissionConfigContent = { default_action: "block" };
+
+  expect(putAccountData({ pathParams, body })).toEqual({
+    method: "PUT",
+    path: `/_matrix/client/v3/user/${encodeURIComponent(userId)}/account_data/m.invite_permission_config`,
+    requireAuthentication: true,
+    body: JSON.stringify(body),
+  });
+  expect(putAccountData({ pathParams, body: {} }).body).toBe("{}");
+});
+
+test("recent emoji account data preserves order and usage counts", () => {
+  const userId = "@test:server.name";
+  const pathParams = { userId, type: "m.recent_emoji" };
+  const body: RecentEmojiContent = {
+    recent_emoji: [
+      { emoji: "👍", total: 1 },
+      { emoji: "🚀", total: 5 },
+    ],
+  };
+
+  expect(putAccountData({ pathParams, body })).toEqual({
+    method: "PUT",
+    path: `/_matrix/client/v3/user/${encodeURIComponent(userId)}/account_data/m.recent_emoji`,
+    requireAuthentication: true,
+    body: JSON.stringify(body),
+  });
+});
+
+test("global image packs preserve room IDs and empty or named state keys", () => {
+  const userId = "@test:server.name";
+  const pathParams = { userId, type: "m.image_pack.rooms" };
+  const body: ImagePackRoomsContent = {
+    rooms: {
+      "!one:server.name": { "": {}, "cats/party": {} },
+      "!two:server.name": { "": {} },
+    },
+  };
+
+  expect(putAccountData({ pathParams, body })).toEqual({
+    method: "PUT",
+    path: `/_matrix/client/v3/user/${encodeURIComponent(userId)}/account_data/m.image_pack.rooms`,
+    requireAuthentication: true,
+    body: JSON.stringify(body),
+  });
+});
+
+test.each([false, true])("set the key backup preference to %s", (enabled) => {
+  const userId = "@test:server.name";
+  const pathParams = { userId, type: "m.key_backup" };
+  const body: KeyBackupContent = { enabled };
+
+  expect(putAccountData({ pathParams, body })).toEqual({
+    method: "PUT",
+    path: `/_matrix/client/v3/user/${encodeURIComponent(userId)}/account_data/m.key_backup`,
+    requireAuthentication: true,
+    body: JSON.stringify(body),
+  });
+});
+
+test("set global media preview and invite avatar preferences", () => {
+  const userId = "@test:server.name";
+  const pathParams = { userId, type: "m.media_preview_config" };
+  const body: MediaPreviewConfigContent = {
+    media_previews: "private",
+    invite_avatars: "off",
+  };
+
+  expect(putAccountData({ pathParams, body })).toEqual({
+    method: "PUT",
+    path: `/_matrix/client/v3/user/${encodeURIComponent(userId)}/account_data/m.media_preview_config`,
     requireAuthentication: true,
     body: JSON.stringify(body),
   });

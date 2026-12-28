@@ -19,6 +19,20 @@ limitations under the License.
 
 import { MatrixEndpoint } from "../../../../MatrixEndpoint";
 
+export type ThumbnailInfo = {
+  h?: number;
+  mimetype?: string;
+  size?: number;
+  w?: number;
+};
+
+export type ImageInfo = ThumbnailInfo & {
+  is_animated?: boolean;
+  thumbnail_file?: object;
+  thumbnail_info?: ThumbnailInfo;
+  thumbnail_url?: string;
+};
+
 /**
  * putSend types
  */
@@ -27,11 +41,15 @@ export type PutSendPathParams = {
   eventType: string;
   txnId: string;
 };
+export type PutSendSearchParams = {
+  sticky_duration_ms?: number;
+};
 export type PutSendBody = object;
 export type PutSendOK = {
   event_id: string;
 };
 export type PutSendEndpoint = MatrixEndpoint<{
   pathParams: PutSendPathParams;
+  searchParams?: PutSendSearchParams;
   body: PutSendBody;
 }>;

@@ -19,6 +19,7 @@ limitations under the License.
 
 import { MatrixEndpoint } from "../../../../MatrixEndpoint";
 import { LoginFlow, UserIdentifier } from "../../../../types";
+import { GetClientOK } from "../../../../wellKnown/matrix";
 
 /**
  * getLogin types
@@ -46,7 +47,7 @@ export type PostLoginOK = {
   expires_in_ms?: number;
   refresh_token?: string;
   user_id: string;
-  well_known: object;
+  well_known?: GetClientOK;
 };
 
 export type PostLoginEndpoint = MatrixEndpoint<{

@@ -27,6 +27,8 @@ export type MatrixRequest = (
 export type MatrixErrorData = {
   errcode?: string;
   error?: string;
+  info_uri?: string;
+  can_upgrade?: boolean;
 };
 
 export type MatrixError<ErrorData = MatrixErrorData> = {

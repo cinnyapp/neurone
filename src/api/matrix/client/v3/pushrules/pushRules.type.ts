@@ -24,6 +24,7 @@ import {
   PushRuleCondition,
   PushRuleKind,
   PushRuleScope,
+  PushRuleSet,
   PushRules,
 } from "../../../../types";
 
@@ -32,6 +33,9 @@ import {
  */
 export type GetPushRulesOK = PushRules;
 export type GetPushRulesEndpoint = MatrixEndpoint<object>;
+
+export type GetGlobalPushRulesOK = PushRuleSet;
+export type GetGlobalPushRulesEndpoint = MatrixEndpoint<object>;
 
 /**
  * getPushRule types

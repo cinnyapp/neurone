@@ -19,6 +19,30 @@ limitations under the License.
 
 import { MatrixEndpoint } from "../../../../MatrixEndpoint";
 
+export type InvitePermissionConfigContent = {
+  default_action?: "block";
+};
+
+export type RecentEmojiContent = {
+  recent_emoji: {
+    emoji: string;
+    total: number;
+  }[];
+};
+
+export type ImagePackRoomsContent = {
+  rooms: Record<string, Record<string, Record<string, never>>>;
+};
+
+export type KeyBackupContent = {
+  enabled: boolean;
+};
+
+export type MediaPreviewConfigContent = {
+  invite_avatars?: "off" | "on";
+  media_previews?: "off" | "private" | "on";
+};
+
 /**
  * getAccountData types
  */

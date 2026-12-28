@@ -21,6 +21,10 @@ import { LeaveRoom } from "../../../../api/matrix/client/v3/sync";
 import { StateEventWithoutRoomId } from "../../../../api/types";
 
 export const roomState = (leaveRoom: LeaveRoom): StateEventWithoutRoomId[] => {
+  if (leaveRoom.state_after) {
+    return leaveRoom.state_after.events ?? [];
+  }
+
   const stateEvents = leaveRoom.state?.events;
   const timelineEvents = leaveRoom.timeline?.events;
   const collection: StateEventWithoutRoomId[] = [];

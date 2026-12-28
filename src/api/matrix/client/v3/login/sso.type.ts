@@ -23,6 +23,7 @@ import { MatrixEndpoint } from "../../../../MatrixEndpoint";
  * getSSORedirect types
  */
 export type GetSSORedirectSearchParams = {
+  action?: "login" | "register";
   redirectUrl: string;
 };
 export type GetSSORedirectEndpoint = MatrixEndpoint<{
@@ -35,9 +36,7 @@ export type GetSSORedirectEndpoint = MatrixEndpoint<{
 export type GetSSORedirectIdpIdPathParams = {
   idpId: string;
 };
-export type GetSSORedirectIdpIdSearchParams = {
-  redirectUrl: string;
-};
+export type GetSSORedirectIdpIdSearchParams = GetSSORedirectSearchParams;
 export type GetSSORedirectIdpIdEndpoint = MatrixEndpoint<{
   pathParams: GetSSORedirectIdpIdPathParams;
   searchParams: GetSSORedirectIdpIdSearchParams;

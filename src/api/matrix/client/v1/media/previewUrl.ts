@@ -21,7 +21,7 @@ import { withSearchParams } from "../../../../utils";
 import { GetPreviewUrlEndpoint } from "./previewUrl.type";
 
 /**
- * https://spec.matrix.org/v1.11/client-server-api/#get_matrixclientv1mediapreview_url
+ * https://spec.matrix.org/v1.20/client-server-api/#get_matrixclientv1mediapreview_url
  */
 export const getPreviewUrl: GetPreviewUrlEndpoint = ({ searchParams }) => {
   const path = withSearchParams(

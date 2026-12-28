@@ -25,3 +25,6 @@ export * from "./displayname.type";
 
 export * from "./profile";
 export * from "./profile.type";
+
+export * from "./profileField";
+export * from "./profileField.type";

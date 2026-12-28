@@ -90,4 +90,11 @@ test("get room state events from joined room sync response", () => {
     ...stateEventsWithoutRoomId,
     timelineEventsWithoutRoomId[1],
   ]);
+
+  const after = { ...stateEventsWithoutRoomId[0], event_id: "$after" };
+  expect(roomState({ ...joinRoom, state_after: { events: [after] } })).toEqual([
+    after,
+  ]);
+  expect(roomState({ ...joinRoom, state_after: { events: [] } })).toEqual([]);
+  expect(roomState({ ...joinRoom, state_after: {} })).toEqual([]);
 });

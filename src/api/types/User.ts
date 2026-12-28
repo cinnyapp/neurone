@@ -20,6 +20,8 @@ limitations under the License.
 export type UserProfile = {
   avatar_url?: string;
   displayname?: string;
+  "m.tz"?: string;
+  [key: string]: unknown;
 };
 
 export type User = {

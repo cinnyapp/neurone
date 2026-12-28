@@ -21,6 +21,10 @@ import { JoinRoom } from "../../../../api/matrix/client/v3/sync/sync.type";
 import { StateEventWithoutRoomId } from "../../../../api/types";
 
 export const roomState = (joinRoom: JoinRoom): StateEventWithoutRoomId[] => {
+  if (joinRoom.state_after) {
+    return joinRoom.state_after.events ?? [];
+  }
+
   const stateEvents = joinRoom.state?.events;
   const timelineEvents = joinRoom.timeline?.events;
   const collection: StateEventWithoutRoomId[] = [];

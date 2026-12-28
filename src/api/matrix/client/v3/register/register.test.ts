@@ -18,6 +18,7 @@ limitations under the License.
 */
 
 import { postRegister } from "./register";
+import { PostRegisterBody } from "./register.type";
 
 test("post register request", () => {
   expect(postRegister({ searchParams: { kind: "user" } })).toEqual({
@@ -25,5 +26,21 @@ test("post register request", () => {
     path: "/_matrix/client/v3/register?kind=user",
     rateLimited: true,
     body: JSON.stringify({}),
+  });
+});
+
+test("application service registration without legacy login", () => {
+  const body: PostRegisterBody = {
+    type: "m.login.application_service",
+    username: "_bridge_user",
+    inhibit_login: true,
+  };
+
+  expect(postRegister({ body })).toEqual({
+    method: "POST",
+    path: "/_matrix/client/v3/register",
+    rateLimited: true,
+    requireAuthentication: true,
+    body: JSON.stringify(body),
   });
 });

@@ -20,7 +20,7 @@ limitations under the License.
 import { PostDeviceSigningUploadEndpoint } from "./deviceSigning.type";
 
 /**
- * https://spec.matrix.org/v1.9/client-server-api/#post_matrixclientv3keysdevice_signingupload
+ * https://spec.matrix.org/v1.17/client-server-api/#post_matrixclientv3keysdevice_signingupload
  */
 export const postDeviceSigningUpload: PostDeviceSigningUploadEndpoint = ({
   body,
