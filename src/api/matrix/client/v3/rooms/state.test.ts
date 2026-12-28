@@ -19,11 +19,7 @@ limitations under the License.
 
 import { getState, getStateEvent, putStateEvent } from "./state";
 import { GetPolicyServerOK } from "../../../../wellKnown/matrix";
-import {
-  GetStateEventOK,
-  RoomImagePackContent,
-  RoomPolicyContent,
-} from "./state.type";
+import { GetStateEventOK } from "./state.type";
 
 test("get room state request", () => {
   const roomId = "!roomId:server.name";
@@ -116,7 +112,7 @@ test("set a room policy server with the discovered public keys", () => {
   const server: GetPolicyServerOK = {
     public_keys: { ed25519: "key", "org.example.algorithm": "other" },
   };
-  const body: RoomPolicyContent = { via: "policy.example.org", ...server };
+  const body = { via: "policy.example.org", ...server };
 
   expect(
     putStateEvent({
@@ -135,7 +131,7 @@ test.each(["", "cats/party"])(
   "put a room image pack with state key '%s'",
   (stateKey) => {
     const roomId = "!roomId:server.name";
-    const body: RoomImagePackContent = {
+    const body = {
       images: {
         cat: { url: "mxc://server.name/cat" },
         wave: {

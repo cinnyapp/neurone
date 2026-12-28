@@ -19,31 +19,6 @@ limitations under the License.
 
 import { MatrixEndpoint } from "../../../../MatrixEndpoint";
 import { StateEvent } from "../../../../types";
-import { PolicyServerPublicKeys } from "../../../../wellKnown/matrix";
-import { ImageInfo } from "./send.type";
-
-export type RoomPolicyContent = {
-  public_keys: PolicyServerPublicKeys;
-  via: string;
-};
-
-export type ImagePackImage = {
-  body?: string;
-  info?: ImageInfo;
-  url: string;
-};
-
-export type ImagePackMeta = {
-  attribution?: string;
-  avatar_url?: string;
-  display_name?: string;
-  usage?: string[];
-};
-
-export type RoomImagePackContent = {
-  images: Record<string, ImagePackImage>;
-  pack?: ImagePackMeta;
-};
 
 /**
  * getState types
