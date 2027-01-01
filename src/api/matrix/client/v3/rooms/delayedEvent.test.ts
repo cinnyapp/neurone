@@ -82,6 +82,33 @@ test.each([
   expect(putDelayedEvent({ pathParams, body }).body).toBe(JSON.stringify(body));
 });
 
+test("schedule a sticky MatrixRTC leave event", () => {
+  const memberId = "member-id";
+  const body = {
+    content: {
+      member: { id: memberId, membership: "leave" },
+      slot_id: "org.example.app#default",
+      sticky_key: memberId,
+      leave_reason: { code: "delayed_leave" },
+    },
+    delay_ms: 30000,
+    sticky_duration_ms: 3600000,
+  };
+  const request = putDelayedEvent({
+    pathParams: {
+      roomId: "!room:server.name",
+      eventType: "m.rtc.member",
+      txnId: "leave",
+    },
+    body,
+  });
+
+  expect(request.path).toBe(
+    "/_matrix/client/v3/rooms/!room%3Aserver.name/delayed_event/m.rtc.member/leave",
+  );
+  expect(request.body).toBe(JSON.stringify(body));
+});
+
 test("match a scheduled event to its delay ID in unsigned data", () => {
   const scheduled: PutDelayedEventOK = { delay_id: "delay/1" };
   const unsigned: GetEventOK["unsigned"] = {

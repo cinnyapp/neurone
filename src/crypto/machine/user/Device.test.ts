@@ -5,7 +5,6 @@ import {
 } from "@matrix-org/matrix-sdk-crypto-wasm";
 import type { OutgoingRequests } from "../OutgoingRequests";
 import { Device } from "./Device";
-import type { RtcEncryptionKeyContent } from "../../../api/matrix/client/v1/rtc";
 
 describe("Device", () => {
   const send = jest.fn();
@@ -76,7 +75,7 @@ describe("Device", () => {
   });
 
   it("encrypts a MatrixRTC media key for a device", async () => {
-    const content: RtcEncryptionKeyContent = {
+    const content = {
       media_key: { index: 0, key: "dGVzdA" },
       member_id: "member-id",
       room_id: "!room:server.name",

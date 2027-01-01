@@ -127,6 +127,29 @@ test("set a room policy server with the discovered public keys", () => {
   });
 });
 
+test("open and close a MatrixRTC slot with its slot ID as the state key", () => {
+  const pathParams = {
+    roomId: "!room:server.name",
+    eventType: "m.rtc.slot",
+    stateKey: "org.example.app#default",
+  };
+  const open = {
+    status: "open",
+    application: { type: "org.example.app", "org.example.muted": false },
+    encryption: { type: "m.per_member" },
+  };
+  const closed = { status: "closed" };
+
+  const request = putStateEvent({ pathParams, body: open });
+  expect(request.path).toBe(
+    "/_matrix/client/v3/rooms/!room%3Aserver.name/state/m.rtc.slot/org.example.app%23default",
+  );
+  expect(request.body).toBe(JSON.stringify(open));
+  expect(putStateEvent({ pathParams, body: closed }).body).toBe(
+    JSON.stringify(closed),
+  );
+});
+
 test.each(["", "cats/party"])(
   "put a room image pack with state key '%s'",
   (stateKey) => {
