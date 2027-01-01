@@ -1,3 +1,15 @@
+# [0.1.0](https://github.com/cinnyapp/neurone/compare/v0.0.12...v0.1.0) (2027-01-01)
+
+
+### Bug Fixes
+
+* export disposable module from utils index ([#23](https://github.com/cinnyapp/neurone/issues/23)) ([87dcfd9](https://github.com/cinnyapp/neurone/commit/87dcfd96a484e2ac721031b0bcdf04e087cb5ed0))
+
+
+### Features
+
+* add spec v1.20 support ([#25](https://github.com/cinnyapp/neurone/issues/25)) ([2afafbc](https://github.com/cinnyapp/neurone/commit/2afafbc20c5445360f2eec637d0806b396640b2b))
+
 ## [0.0.12](https://github.com/cinnyapp/neurone/compare/v0.0.11...v0.0.12) (2026-12-17)
 
 
