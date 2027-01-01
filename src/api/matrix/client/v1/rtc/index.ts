@@ -17,6 +17,5 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-export * from "./events.type";
 export * from "./transports";
 export * from "./transports.type";

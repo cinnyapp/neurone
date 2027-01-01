@@ -51,6 +51,37 @@ test("send the requested sticky duration in the query and preserve the body", ()
   });
 });
 
+test("send a sticky MatrixRTC membership with transport details", () => {
+  const pathParams = {
+    roomId: "!room:server.name",
+    eventType: "m.rtc.member",
+    txnId: "join",
+  };
+  const memberId = "member-id";
+  const body = {
+    application: { type: "org.example.app", "org.example.muted": false },
+    member: { id: memberId, membership: "join" },
+    slot_id: "org.example.app#default",
+    sticky_key: memberId,
+    transports: {
+      can_subscribe: ["org.example.transport"],
+      published: [
+        {
+          type: "org.example.transport",
+          "org.example.url": "wss://rtc.example.org",
+        },
+      ],
+    },
+  };
+  const searchParams = { sticky_duration_ms: 3600000 };
+  const request = putSend({ pathParams, searchParams, body });
+
+  expect(request.path).toBe(
+    "/_matrix/client/v3/rooms/!room%3Aserver.name/send/m.rtc.member/join?sticky_duration_ms=3600000",
+  );
+  expect(request.body).toBe(JSON.stringify(body));
+});
+
 test("put send message request", () => {
   const roomId = "!roomId:server.name";
   const eventType = "evt_type";
